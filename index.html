@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영어 시험 연습장</title>
+<meta name="claude:search" content="토익스피킹, 오픽, 토익, 토플을 한곳에서 연습하는 영어 공부 사이트. 유형별 문제와 준비·답변 타이머, 문법 퀴즈, 듣기 연습, 문장 배열, 에세이 단어 수 세기, 단어 카드를 제공한다. 파란 헤더와 큰 원형 타이머가 있는 모바일용 학습 앱 형태.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f3fd6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="영어연습장">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0e1c);--ink:light-dark(#0b0b10,#eef1ff);--mut:light-dark(#4a5270,#a8b0cc);--band:#1f3fd6;--soft:light-dark(#eef2ff,#141a33);--line:light-dark(#d5dbf2,#2a3150);--acc:#ff5a36;--ok:light-dark(#0a8a52,#3fd18f);--bad:light-dark(#d4321c,#ff7a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+.en,.num{font-family:"Space Grotesk","Noto Sans KR",sans-serif}
+button,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:8px 14px;cursor:pointer;font-weight:500}
+button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--band);border-color:var(--band);color:#fff}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:22px 0 0}
+header .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+header h1{font-size:clamp(28px,7vw,44px);font-weight:700;letter-spacing:-.02em}
+header p{margin:6px 0 0;opacity:.88;font-size:15px}
+.spd{display:flex;align-items:center;gap:6px;font-size:14px}
+.spd select{min-height:40px;border-radius:10px;border:0;padding:0 8px;background:#fff;color:#0b0b10;font-size:16px}
+nav{display:flex;gap:6px;margin-top:18px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 18px;border-radius:14px 14px 0 0;font-weight:700;font-size:16px;opacity:.8}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div><h1>영어 시험 연습장</h1><p>토스 · 오픽 · 토익 · 토플, 타이머 켜고 바로 말하고 풀기</p></div>
+      <label class="spd">읽어주기 속도
+        <select id="rate"><option value="0.8">느리게</option><option value="0.95" selected>보통</option><option value="1.1">빠르게</option></select>
+      </label>
+    </div>
+    <nav aria-label="시험 선택">
+      <a href="#tos">토스</a><a href="#opic">오픽</a><a href="#toeic">토익</a><a href="#toefl">토플</a><a href="#words">단어</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding:20px 0 48px}
+section>.wrap>h2{font-size:clamp(24px,5vw,32px);margin-bottom:4px}
+.lead{color:var(--mut);margin:0 0 14px;font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:thin}
+.chip{flex:none;border-radius:999px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--soft);border-radius:18px;padding:18px}
+.q{font-size:17px}
+.q .en{font-size:18px;line-height:1.5}
+.q table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.q td,.q th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.q .x{text-decoration:line-through;color:var(--mut)}
+.tag{display:inline-block;background:var(--acc);color:#fff;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700;margin-bottom:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row button{flex:1 1 auto}
+.tm{position:relative;width:min(220px,62vw);aspect-ratio:1;margin:4px auto 0}
+.tm svg{width:100%;height:100%;transform:rotate(-90deg)}
+.tm circle{fill:none;stroke-width:9}
+.trk{stroke:var(--line)}
+.arc{stroke:var(--band);stroke-linecap:round;transition:stroke-dashoffset .1s linear}
+[data-ph=sp] .arc{stroke:var(--acc)}
+.tmt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.tmt b{font-size:15px;color:var(--mut)}
+.tmt span{font:700 56px/1 "Space Grotesk",sans-serif}
+.steps{display:flex;gap:4px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+.steps i{font-style:normal;font-size:12px;padding:3px 8px;border-radius:999px;background:var(--bg);color:var(--mut)}
+.steps i.on{background:var(--ink);color:var(--bg)}
+textarea{width:100%;min-height:110px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:10px;font-size:16px;resize:vertical}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+.tip{font-size:15px}
+.tip p{margin:.4em 0}
+.small{font-size:13px;color:var(--mut)}
+</style>
+<main>
+<section id="tos"><div class="wrap">
+  <h2>토익스피킹</h2>
+  <p class="lead">유형을 고르고 <b>시작</b>을 누르면 실제 시험처럼 준비 → 답변 시간이 자동으로 넘어가요. 휴대폰 녹음 앱을 같이 켜 두면 다시 들어볼 수 있어요.</p>
+  <div class="chips" id="tosChips"></div>
+  <div class="grid">
+    <div class="card"><div class="q" id="tosQ"></div>
+      <div class="row"><button id="tosSay">🔊 듣기</button><button id="tosNext">다른 문제</button></div>
+      <details><summary>답변 틀 · 팁</summary><div class="tip" id="tosTip"></div></details>
+    </div>
+    <div class="card"><div id="tosT"></div>
+      <label class="small" for="tosNote">메모 (키워드만 적어 보세요)</label><textarea id="tosNote"></textarea></div>
+  </div>
+</div></section>
+
+<section id="opic" hidden><div class="wrap">
+  <h2>오픽</h2>
+  <p class="lead">주제를 고르면 문제가 무작위로 나와요. 한 답변에 1분 30초~2분이 목표예요.</p>
+  <div class="chips" id="opicChips"></div>
+  <div class="grid">
+    <div class="card"><div class="q" id="opicQ"></div>
+      <div class="row"><button id="opicSay">🔊 듣기</button><button id="opicNext">다른 문제</button></div>
+      <details open><summary>답변 흐름</summary><div class="tip">
+        <p><b>1. 첫 문장으로 바로 답하기</b> — <span class="en">Well, I live in an apartment near …</span></p>
+        <p><b>2. 묘사·경험 3~4문장</b> — 언제, 어디서, 누구와, 무엇을</p>
+        <p><b>3. 느낀 점</b> — <span class="en">It was such a relief. / I was really surprised.</span></p>
+        <p><b>4. 마무리</b> — <span class="en">Anyway, that's about it.</span></p>
+        <p class="small">시간 버는 말: <span class="en">Let me think… / To be honest, … / What I mean is …</span></p>
+        <p class="small">시험 정보: 약 40분, 15문항 안팎. 사전 설문(Background Survey)에서 고른 주제와 난이도에 맞춰 문제가 나와요.</p>
+      </div></details>
+    </div>
+    <div class="card"><div id="opicT"></div>
+      <label class="small" for="opicNote">메모</label><textarea id="opicNote"></textarea></div>
+  </div>
+</div></section>
+
+<section id="toeic" hidden><div class="wrap">
+  <h2>토익</h2>
+  <p class="lead">문법(Part 5)과 응답 듣기(Part 2)를 연습해요. 점수는 이 화면에서만 세요.</p>
+  <div class="chips" id="toeicChips"></div>
+  <div class="card" id="p5">
+    <div class="small num" id="p5s"></div>
+    <p class="q en" id="p5q"></p>
+    <div id="p5o" class="opts"></div>
+    <p id="p5e" class="tip" hidden></p>
+    <div class="row"><button id="p5n" class="pri">다음 문제</button></div>
+  </div>
+  <div class="card" id="p2" hidden>
+    <div class="small num" id="p2s"></div>
+    <p class="q">질문과 보기 3개를 들려줘요. 가장 알맞은 응답을 고르세요.</p>
+    <div class="row"><button id="p2say" class="pri">🔊 문제 듣기</button></div>
+    <div class="row" id="p2o"></div>
+    <div id="p2e" class="tip" hidden></div>
+    <div class="row"><button id="p2n">다음 문제</button></div>
+  </div>
+</div></section>
+<style>
+.opts{display:grid;gap:8px}
+.opt{text-align:left;width:100%}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+</style>
+
+<section id="toefl" hidden><div class="wrap">
+  <h2>토플</h2>
+  <p class="lead">2026년 1월 개편된 형식 기준이에요. 스피킹은 Listen and Repeat·Take an Interview, 라이팅은 Build a Sentence·Academic Discussion을 연습해요.</p>
+  <div class="chips" id="toeflChips"></div>
+
+  <div class="card tf" id="tfLR">
+    <span class="tag">Listen and Repeat</span>
+    <p class="q">문장을 한 번 듣고, 들은 그대로 따라 말하세요. 다 말한 다음 문장을 확인해요.</p>
+    <p class="q en" id="lrS" hidden></p>
+    <div class="row"><button id="lrSay" class="pri">🔊 듣기</button><button id="lrShow">문장 보기</button><button id="lrNext">다음</button></div>
+    <p class="small num" id="lrN"></p>
+  </div>
+
+  <div class="card tf" id="tfBS" hidden>
+    <span class="tag">Build a Sentence</span>
+    <p class="q en" id="bsC"></p>
+    <div class="bs" id="bsA" aria-label="내가 만든 문장"></div>
+    <div class="row" id="bsP"></div>
+    <p id="bsF" class="tip"></p>
+    <div class="row"><button id="bsChk" class="pri">정답 확인</button><button id="bsNext">다음</button></div>
+  </div>
+
+  <div class="grid tf" id="tfTI" hidden>
+    <div class="card"><span class="tag">Take an Interview</span>
+      <p class="q en" id="tiQ"></p>
+      <div class="row"><button id="tiSay">🔊 질문 듣기</button><button id="tiNext">다른 질문</button></div>
+      <p class="small">실제 시험은 준비 시간 없이 바로 답해요. 타이머는 연습용 45초예요.</p>
+    </div>
+    <div class="card"><div id="tiT"></div><label class="small" for="tiNote">메모</label><textarea id="tiNote"></textarea></div>
+  </div>
+
+  <div class="tf" id="tfAD" hidden>
+    <div class="card"><span class="tag">Academic Discussion</span><div class="q" id="adQ"></div>
+      <div class="row"><button id="adNext">다른 주제</button></div></div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card"><label class="small" for="essay">내 답변 — 100단어 이상 목표</label><textarea id="essay" class="en" style="min-height:220px"></textarea>
+        <p class="num" id="wc">0 words</p></div>
+      <div class="card"><div id="adT"></div></div>
+    </div>
+  </div>
+</div></section>
+<style>
+.bs{min-height:56px;border:1.5px dashed var(--line);border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;background:var(--bg)}
+.bs button,#bsP button{flex:none;font-family:"Space Grotesk",sans-serif}
+.bs button{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+</style>
+
+<section id="words" hidden><div class="wrap">
+  <h2>단어 카드</h2>
+  <p class="lead">카드를 누르면 뜻이 나와요. 외운 단어는 이 기기에 표시해 둬요.</p>
+  <div class="chips" id="wChips"></div>
+  <button class="wc" id="wCard" aria-live="polite"><span class="w en" id="wW"></span><span class="m" id="wM"></span></button>
+  <div class="row"><button id="wSay">🔊 발음</button><button id="wNo">모르겠어요</button><button id="wYes" class="pri">외웠어요</button></div>
+  <p class="small num" id="wN"></p>
+  <label class="small"><input type="checkbox" id="wHide" checked> 외운 단어 숨기기</label>
+  <button id="wReset" style="margin-left:8px;min-height:36px;font-size:14px">외운 표시 모두 지우기</button>
+</div></section>
+<style>
+.wc{display:grid;place-content:center;gap:10px;width:100%;min-height:230px;border-radius:22px;border:0;background:var(--band);color:#fff;text-align:center;padding:20px}
+.wc .w{font-size:clamp(28px,8vw,44px);font-weight:700}
+.wc .m{font-size:20px;opacity:0;transition:opacity .2s}
+.wc.flip .m{opacity:1}
+</style>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* 읽어주기 */
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=+$('#rate').value;speechSynthesis.speak(u)}catch(e){}}
+let ac;
+function beep(){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.2)}catch(e){}}
+
+/* 타이머 */
+function mkTimer(root){
+  root.innerHTML='<div class="tm"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg><div class="tmt"><b class="ph"></b><span class="sec num">0</span></div></div><div class="steps"></div><div class="row"><button class="go pri">시작</button><button class="sk">건너뛰기</button><button class="rs">처음으로</button></div>';
+  const arc=root.querySelector('.arc'),ph=root.querySelector('.ph'),sec=root.querySelector('.sec'),go=root.querySelector('.go'),st=root.querySelector('.steps'),C=2*Math.PI*52;
+  arc.style.strokeDasharray=C;
+  let P=[],i=0,left=0,iv=null,last=0;
+  function draw(){const p=P[i];ph.textContent=p?p[0]:'끝!';sec.textContent=Math.max(0,Math.ceil(left));arc.style.strokeDashoffset=p?C*(1-left/p[1]):C;root.dataset.ph=p?p[2]:'end';[...st.children].forEach((e,k)=>e.classList.toggle('on',k===i))}
+  function next(){beep();i++;if(i>=P.length){stop();left=0}else left=P[i][1];draw()}
+  function tick(){const n=Date.now();left-=(n-last)/1000;last=n;if(left<=0)next();else draw()}
+  function start(){if(iv)return;if(i>=P.length){i=0;left=P[0][1]}last=Date.now();iv=setInterval(tick,100);go.textContent='일시정지';beep()}
+  function stop(){clearInterval(iv);iv=null;go.textContent='시작'}
+  go.onclick=()=>iv?stop():start();
+  root.querySelector('.sk').onclick=()=>{if(i<P.length)next()};
+  root.querySelector('.rs').onclick=()=>{stop();i=0;left=P[0][1];draw()};
+  return{set(p){stop();P=p;i=0;left=p[0][1];st.innerHTML=p.map(x=>`<i>${x[0]} ${x[1]}초</i>`).join('');draw()}};
+}
+
+function chips(el,list,on){
+  el.innerHTML=list.map((x,i)=>`<button class="chip" aria-pressed="${i===0}" data-i="${i}">${x}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...el.children].forEach(c=>c.setAttribute('aria-pressed',c===b));on(+b.dataset.i)};
+}
+
+/* 탭 */
+const tabs=['tos','opic','toeic','toefl','words'];
+function show(){const h=location.hash.slice(1),t=tabs.includes(h)?h:'tos';tabs.forEach(x=>{document.getElementById(x).hidden=x!==t;document.querySelector(`nav a[href="#${x}"]`).setAttribute('aria-current',x===t?'page':'false')});try{speechSynthesis.cancel()}catch(e){}}
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+show();
+
+/* ── 토스 ── */
+const PR=s=>['준비',s,'pr'],SP=(l,s)=>[l,s,'sp'];
+const TOS=[
+ {n:'Q1–2 문장 읽기',ph:[PR(45),SP('답변',45)],items:[
+  {h:'<span class="tag">소리 내어 읽기</span><p class="en">Welcome to Riverside Hardware\'s weekly update. This week only, all power tools, garden supplies, and outdoor furniture are twenty percent off. Visit our store on Main Street, call us at the number on our website, or order online for free delivery.</p>'},
+  {h:'<span class="tag">소리 내어 읽기</span><p class="en">Attention, passengers. Due to heavy snow, the nine o\'clock train to Busan has been delayed by thirty minutes. Please check the departure board, listen for further announcements, and visit the information desk if you need assistance.</p>'},
+  {h:'<span class="tag">소리 내어 읽기</span><p class="en">Thank you for attending today\'s safety training. In this session, we will review proper helmet use, fall protection, and emergency procedures. Before we begin, please make sure you have signed the attendance sheet at the back of the room.</p>'}],
+  tip:'<p>준비 시간에 한 번 소리 내어 읽어 보세요.</p><p><b>나열(A, B, and C)</b>은 앞 두 개는 올리고 마지막은 내려요.</p><p>고유명사·숫자에서 멈추지 말고, 쉼표와 마침표에서 짧게 끊어 읽어요.</p>'},
+ {n:'Q3–4 사진 묘사',ph:[PR(45),SP('답변',30)],items:[
+  {h:'<span class="tag">사진 상황</span><p>공사 현장. 안전모를 쓴 작업자 두 명이 도면을 함께 보고 있고, 뒤쪽에 크레인과 철근 더미가 있어요.</p><p class="small en">hard hats · blueprint · crane · a pile of steel bars</p>'},
+  {h:'<span class="tag">사진 상황</span><p>카페 안. 창가에서 한 여성이 노트북으로 일하고, 카운터에서는 바리스타가 커피를 만들고 있어요.</p><p class="small en">by the window · laptop · barista · counter</p>'},
+  {h:'<span class="tag">사진 상황</span><p>야외 시장. 사람들이 과일 가판대 앞에 줄 서 있고, 상인이 봉투에 사과를 담고 있어요.</p><p class="small en">outdoor market · fruit stand · waiting in line · vendor</p>'}],
+  tip:'<p class="en">This is a picture of <b>a construction site</b>.</p><p class="en">The first thing I see is <b>two workers wearing hard hats</b>.</p><p class="en">They are <b>looking at a blueprint together</b>.</p><p class="en">In the background, I can see <b>a crane</b>.</p><p class="en">It seems like <b>they are checking the plan</b>.</p><p class="small">장소 → 가장 눈에 띄는 사람 → 동작 → 배경 → 추측 순서로 말해요.</p>'},
+ {n:'Q5–7 질문에 답하기',ph:[PR(3),SP('Q5',15),PR(3),SP('Q6',15),PR(3),SP('Q7',30)],items:[
+  {h:'<p class="en small">Imagine that a marketing firm is doing research in your country. You have agreed to participate in a telephone interview about movies.</p><p class="en"><b>Q5.</b> How often do you go to the movies, and who do you usually go with?</p><p class="en"><b>Q6.</b> What kind of movies do you like to watch, and why?</p><p class="en"><b>Q7.</b> Do you prefer to watch movies at a theater or at home? Why?</p>'},
+  {h:'<p class="en small">Imagine that a friend is moving to your neighborhood. You are talking on the phone about grocery shopping.</p><p class="en"><b>Q5.</b> Where is the nearest grocery store, and how do you get there?</p><p class="en"><b>Q6.</b> What time of day do you usually go grocery shopping?</p><p class="en"><b>Q7.</b> When choosing a grocery store, what is most important to you: price, quality, or location? Why?</p>'},
+  {h:'<p class="en small">Imagine that a health magazine is doing research. You have agreed to answer some questions about exercise.</p><p class="en"><b>Q5.</b> When was the last time you exercised, and what did you do?</p><p class="en"><b>Q6.</b> Do you prefer to exercise alone or with others?</p><p class="en"><b>Q7.</b> What advice would you give to someone who wants to start exercising regularly?</p>'}],
+  tip:'<p><b>Q5·6 (15초)</b>: 질문 표현을 그대로 받아 답 + 이유 한 문장.</p><p class="en">I usually go to the movies once a month, and I go with my girlfriend.</p><p><b>Q7 (30초)</b>: 답 → 이유 두 개 → 마무리.</p><p class="en">I prefer … for two reasons. First, … Second, … That\'s why I prefer …</p>'},
+ {n:'Q8–10 정보 이용',ph:[['표 읽기',45,'pr'],PR(3),SP('Q8',15),PR(3),SP('Q9',15),PR(3),SP('Q10',30)],items:[
+  {h:'<p class="en"><b>Construction Safety Workshop</b><br>Saturday, March 14 · Hanbit Training Center</p><div class="scroll"><table class="en"><tr><td>9:00–10:00</td><td>Opening talk: Safety trends (Dr. Kim Min-ji)</td></tr><tr><td>10:00–11:30</td><td>Workshop: Fall protection (Park Joon-ho)</td></tr><tr><td>11:30–12:30</td><td>Lunch</td></tr><tr><td>12:30–2:00</td><td class="x">Workshop: Heavy equipment safety — canceled</td></tr><tr><td>2:00–3:00</td><td>Panel: Site accident case studies</td></tr></table></div><p class="en small">Registration fee: $50 (lunch included)</p><details><summary>질문 보기 (먼저 들어 보세요)</summary><p class="en">Q8. Hi, I\'m thinking of attending. What date is the workshop, and where will it be held?</p><p class="en">Q9. I heard lunch costs extra. Is that right?</p><p class="en">Q10. I\'m interested in hands-on sessions. Can you tell me about all the workshops on the schedule?</p></details>',
+   s:'Hi, I\'m thinking of attending. What date is the workshop, and where will it be held? ... I heard lunch costs extra. Is that right? ... I\'m interested in hands-on sessions. Can you tell me about all the workshops on the schedule?'},
+  {h:'<p class="en"><b>Daniel Cho — Business Trip, Tokyo</b></p><div class="scroll"><table class="en"><tr><th>Mon</th><td>8:10 AM depart Incheon (Flight KE703), arrive 10:30 AM<br>2:00 PM meeting with Sakura Design</td></tr><tr><th>Tue</th><td>10:00 AM factory tour<br>7:00 PM dinner with client (Ginza)</td></tr><tr><th>Wed</th><td>1:30 PM return flight</td></tr></table></div><details><summary>질문 보기 (먼저 들어 보세요)</summary><p class="en">Q8. What time does my flight leave on Monday, and what\'s the flight number?</p><p class="en">Q9. I\'ll have the whole day free on Tuesday, right?</p><p class="en">Q10. Could you tell me what I\'m doing on Monday after I arrive?</p></details>',
+   s:'What time does my flight leave on Monday, and what\'s the flight number? ... I\'ll have the whole day free on Tuesday, right? ... Could you tell me what I\'m doing on Monday after I arrive?'}],
+  tip:'<p><b>Q8</b>: 표의 정보를 문장으로. <span class="en">The workshop is on Saturday, March 14, at Hanbit Training Center.</span></p><p><b>Q9</b>: 잘못된 정보 바로잡기. <span class="en">I\'m afraid that\'s not correct. Lunch is included in the fee.</span></p><p><b>Q10</b>: 공통점 묶어 두 개 이상. <span class="en">There are two workshops. First, … Also, … Unfortunately, … has been canceled.</span></p>'},
+ {n:'Q11 의견 말하기',ph:[PR(45),SP('답변',60)],items:[
+  {h:'<p class="en">Some people think it is better for young employees to work at a large company. Others prefer a small company. Which do you prefer and why?</p>'},
+  {h:'<p class="en">Do you agree or disagree with the following statement? <b>Working from home is more productive than working in an office.</b></p>'},
+  {h:'<p class="en">What is the most important quality for a team leader: communication skills, technical knowledge, or decisiveness? Give reasons.</p>'}],
+  tip:'<p class="en">I think <b>…</b> for two reasons.</p><p class="en">First, <b>…</b>. For example, in my case, <b>…</b></p><p class="en">Second, <b>…</b>.</p><p class="en">Therefore, I believe <b>…</b></p><p class="small">자기 경험(현장 일, 군 생활 등) 예시를 하나 넣으면 60초가 금방 차요.</p>'}];
+let ti=0,tj=0;
+const tosT=mkTimer($('#tosT'));
+function tosR(){const t=TOS[ti],it=t.items[tj%t.items.length];$('#tosQ').innerHTML=it.h;$('#tosTip').innerHTML=t.tip;tosT.set(t.ph);$('#tosSay').textContent=it.s?'🔊 질문 듣기':'🔊 모범 낭독';$('#tosSay').hidden=ti===1}
+chips($('#tosChips'),TOS.map(t=>t.n),i=>{ti=i;tj=0;tosR()});
+$('#tosNext').onclick=()=>{tj++;tosR()};
+$('#tosSay').onclick=()=>{const it=TOS[ti].items[tj%TOS[ti].items.length];say(it.s||$('#tosQ').textContent)};
+tosR();
+
+/* ── 오픽 ── */
+const OP=[
+ ['자기소개',['Let\'s start the interview now. Tell me a little bit about yourself.']],
+ ['집·동네',['Describe your home. What does it look like? How many rooms are there?','Tell me about your daily routine at home, from morning to night.','Has your home changed since you were young? Tell me in detail.','Describe your neighborhood. What is it like?','Tell me about a memorable experience you had in your neighborhood.']],
+ ['취미·운동',['You indicated that you go jogging. Where do you usually go, and when?','How did you first become interested in your hobby? Tell me the story.','Tell me about a memorable experience you had while doing your hobby.','What do you usually do before and after you exercise?']],
+ ['여행',['Tell me about a trip you took recently. Where did you go and what did you do?','What do you usually do to prepare for a trip?','Tell me about an unexpected problem you had while traveling. How did you solve it?']],
+ ['롤플레이',['I\'d like to give you a situation to act out. You want to book a table at a restaurant. Call the restaurant and ask three or four questions.','You have a problem. The item you ordered online arrived broken. Call the store, explain the situation, and suggest two or three alternatives.','Your friend invited you to a party this weekend, but you can\'t go. Call your friend, explain why, and suggest another plan.']],
+ ['비교·이슈',['Compare how people listened to music in the past with how they do it now.','What are some issues related to housing in your country? Why are they a concern?','How have smartphones changed the way people communicate? Give examples.']]];
+let oc=0,oq='';
+const opT=mkTimer($('#opicT'));
+function opR(){const l=OP[oc][1];let n;do n=pick(l);while(l.length>1&&n===oq);oq=n;$('#opicQ').innerHTML=`<span class="tag">${OP[oc][0]}</span><p class="en">${n}</p>`;opT.set([SP('답변',120)])}
+chips($('#opicChips'),OP.map(o=>o[0]),i=>{oc=i;opR()});
+$('#opicNext').onclick=opR;$('#opicSay').onclick=()=>say(oq);
+opR();
+
+/* ── 토익 ── */
+const P5=[
+ {q:'All reports must be submitted ____ Friday at 5 p.m.',o:['by','until','within','among'],a:0,e:'by는 "그때까지 끝내기(마감)", until은 "그때까지 계속"이에요. 제출은 한 번에 끝나는 일이라 by.'},
+ {q:'Ms. Park was ____ promoted to project manager.',o:['recent','recently','recentness','more recent'],a:1,e:'be동사와 과거분사(promoted) 사이에는 부사가 들어가요.'},
+ {q:'The contractor ____ the concrete work before the inspection yesterday.',o:['complete','completes','had completed','will complete'],a:2,e:'어제 점검보다 더 먼저 끝난 일 → 과거완료 had completed.'},
+ {q:'Please contact the site office ____ you have any questions.',o:['if','unless','despite','whereas'],a:0,e:'"질문이 있으면" → 조건 접속사 if.'},
+ {q:'The proposal was rejected ____ its high cost.',o:['because','due to','although','so that'],a:1,e:'뒤에 명사구(its high cost)가 오므로 전치사 due to. because 뒤엔 문장이 와요.'},
+ {q:'Neither the manager ____ the engineers attended the meeting.',o:['or','and','nor','but'],a:2,e:'neither A nor B 짝꿍 표현.'},
+ {q:'The company is looking for an ____ engineer with five years of experience.',o:['experience','experienced','experiencing','experiences'],a:1,e:'명사(engineer)를 꾸미는 형용사 "경험 많은" = experienced.'},
+ {q:'Mr. Lee, ____ team won the award, will give a speech.',o:['who','whom','whose','which'],a:2,e:'뒤에 명사(team)가 바로 오고 "그의 팀" 의미 → 소유격 관계대명사 whose.'},
+ {q:'The shipment is expected to arrive ____ two weeks.',o:['within','between','among','along'],a:0,e:'기간 안에 = within.'},
+ {q:'Workers must wear helmets ____ on the construction site.',o:['during','while','meanwhile','throughout'],a:1,e:'while (they are) on the site에서 주어+be동사가 생략된 형태. during 뒤엔 명사가 와요.'},
+ {q:'The budget report was ____ than we had expected.',o:['long','longer','longest','length'],a:1,e:'than이 있으면 비교급.'},
+ {q:'Applicants should send their résumés ____ to the HR department.',o:['direct','directly','direction','directive'],a:1,e:'동사 send를 꾸미는 부사 directly.'},
+ {q:'The meeting has been postponed ____ further notice.',o:['until','by','since','at'],a:0,e:'until further notice = "추후 공지가 있을 때까지" 관용 표현.'},
+ {q:'Each of the workers ____ given a safety manual.',o:['are','were','was','have'],a:2,e:'Each of + 복수명사 → 단수 동사. 수동태라 was given.'},
+ {q:'If the weather ____ good tomorrow, the pouring will proceed as planned.',o:['is','will be','was','being'],a:0,e:'조건 부사절(if)에서는 미래 대신 현재 시제.'},
+ {q:'The project was finished ahead of schedule, ____ saved the company money.',o:['what','which','that','who'],a:1,e:'콤마 뒤 앞 문장 전체를 받는 계속적 용법 → which. that은 콤마 뒤에 못 써요.'},
+ {q:'We need to ____ the delivery date with the supplier.',o:['confirm','confirmation','confirmed','confirming'],a:0,e:'to 다음에는 동사원형.'},
+ {q:'The seminar is open to all staff, ____ of their department.',o:['regardless','despite','however','although'],a:0,e:'regardless of = "~와 관계없이".'}];
+const P2=[
+ {q:'When will the concrete be delivered?',o:['Tomorrow at 7 a.m.','By truck, I think.','Yes, it was delivered.'],a:0},
+ {q:'Who\'s in charge of the site inspection?',o:['At the main gate.','Mr. Han from the safety team.','It took two hours.'],a:1},
+ {q:'Why don\'t we take a short break?',o:['Because it broke.','That sounds good.','In the break room.'],a:1},
+ {q:'Have you sent the invoice to the client?',o:['I\'ll do it this afternoon.','The client is in Seoul.','An invoice for two.'],a:0},
+ {q:'Where should I put these boxes?',o:['Twelve boxes.','In the storage room, please.','Next Tuesday.'],a:1},
+ {q:'The meeting was moved to Friday, wasn\'t it?',o:['A meeting room.','No, it\'s still on Thursday.','I moved last year.'],a:1},
+ {q:'How long will the renovation take?',o:['About three weeks.','It\'s very long.','The renovated lobby.'],a:0},
+ {q:'Would you like me to print the drawings?',o:['I like drawing.','Yes, two copies, please.','On the printer.'],a:1}];
+let p5o=shuffle([...P5.keys()]),p5=0,p5r=0,p5t=0,p5d=false;
+function p5R(){const q=P5[p5o[p5%P5.length]];p5d=false;$('#p5q').textContent=q.q;$('#p5o').innerHTML=q.o.map((o,i)=>`<button class="opt en" data-i="${i}">(${'ABCD'[i]}) ${o}</button>`).join('');$('#p5e').hidden=true;$('#p5s').textContent=`문제 ${p5%P5.length+1} / ${P5.length} · 맞힌 개수 ${p5r} / ${p5t}`}
+$('#p5o').onclick=e=>{const b=e.target.closest('button');if(!b||p5d)return;p5d=true;const q=P5[p5o[p5%P5.length]],k=+b.dataset.i;p5t++;if(k===q.a)p5r++;[...$('#p5o').children].forEach((c,i)=>{if(i===q.a)c.classList.add('good');else if(i===k)c.classList.add('no')});$('#p5e').innerHTML=`<span class="${k===q.a?'ok':'bad'}">${k===q.a?'정답!':'오답'}</span> ${q.e}`;$('#p5e').hidden=false;$('#p5s').textContent=`문제 ${p5%P5.length+1} / ${P5.length} · 맞힌 개수 ${p5r} / ${p5t}`};
+$('#p5n').onclick=()=>{p5++;if(p5%P5.length===0)p5o=shuffle(p5o);p5R()};
+let p2o=shuffle([...P2.keys()]),p2=0,p2d=false;
+const p2q=()=>P2[p2o[p2%P2.length]];
+function p2R(){p2d=false;$('#p2o').innerHTML='ABC'.split('').map((l,i)=>`<button data-i="${i}" class="opt">(${l})</button>`).join('');$('#p2e').hidden=true;$('#p2s').textContent=`문제 ${p2%P2.length+1} / ${P2.length}`}
+$('#p2say').onclick=()=>{const q=p2q();say(`${q.q} ... A. ${q.o[0]} ... B. ${q.o[1]} ... C. ${q.o[2]}`)};
+$('#p2o').onclick=e=>{const b=e.target.closest('button');if(!b||p2d)return;p2d=true;const q=p2q(),k=+b.dataset.i;[...$('#p2o').children].forEach((c,i)=>{if(i===q.a)c.classList.add('good');else if(i===k)c.classList.add('no')});$('#p2e').innerHTML=`<p class="${k===q.a?'ok':'bad'}">${k===q.a?'정답!':'오답'}</p><p class="en"><b>${q.q}</b></p>`+q.o.map((o,i)=>`<p class="en">(${'ABC'[i]}) ${o}</p>`).join('');$('#p2e').hidden=false};
+$('#p2n').onclick=()=>{p2++;p2R()};
+chips($('#toeicChips'),['Part 5 문법','Part 2 듣기'],i=>{$('#p5').hidden=i!==0;$('#p2').hidden=i!==1});
+p5R();p2R();
+
+/* ── 토플 ── */
+const LR=['Please return your library books by Friday.','The biology lab is on the third floor of the science building.','You can pick up your student ID at the front desk.','The orientation session starts at nine o\'clock tomorrow morning.','Remember to bring a photo ID and your registration form.','Most of the dormitories are within walking distance of the main campus.','If you have any questions about the course, please email the teaching assistant.'];
+let lr=0;
+function lrR(){$('#lrS').textContent=LR[lr%LR.length];$('#lrS').hidden=true;$('#lrN').textContent=`${lr%LR.length+1} / ${LR.length}`}
+$('#lrSay').onclick=()=>say(LR[lr%LR.length]);$('#lrShow').onclick=()=>{$('#lrS').hidden=false};$('#lrNext').onclick=()=>{lr++;lrR()};lrR();
+
+const BS=[{c:'Did you finish the lab report?',a:'I still need to add the graphs'},{c:'Where are you going this weekend?',a:'I am visiting my cousin in the city'},{c:'Why was the lecture canceled?',a:'The professor had to attend a conference'},{c:'What did you think of the new library?',a:'It is much quieter than the old one'},{c:'Can you help me with this assignment?',a:'I can meet you after my last class'}];
+let bs=0,toks=[],got=[];
+function bsR(){const b=BS[bs%BS.length];$('#bsC').textContent='“'+b.c+'”';toks=b.a.split(' ');let o;do o=shuffle([...toks.keys()]);while(o.join()===[...toks.keys()].join());toks.order=o;got=[];$('#bsF').textContent='';bsD()}
+function bsD(){$('#bsA').innerHTML=got.map((k,i)=>`<button data-i="${i}">${toks[k]}</button>`).join('');$('#bsP').innerHTML=toks.order.filter(k=>!got.includes(k)).map(k=>`<button data-k="${k}">${toks[k]}</button>`).join('')}
+$('#bsP').onclick=e=>{const b=e.target.closest('button');if(!b)return;got.push(+b.dataset.k);bsD()};
+$('#bsA').onclick=e=>{const b=e.target.closest('button');if(!b)return;got.splice(+b.dataset.i,1);bsD()};
+$('#bsChk').onclick=()=>{const b=BS[bs%BS.length],mine=got.map(k=>toks[k]).join(' ');$('#bsF').innerHTML=mine===b.a?'<span class="ok">정답!</span>':`<span class="bad">아직이에요.</span> <span class="en">정답: ${b.a}.</span>`};
+$('#bsNext').onclick=()=>{bs++;bsR()};bsR();
+
+const TI=['Tell me about a class or subject you really enjoyed. Why did you like it?','Some students study best in the morning, while others prefer studying at night. When do you study best, and why?','How do you think technology will change education in the future?','Describe a challenge you faced in a group project and how you handled it.','If you could live anywhere for a year to study, where would you go and why?'];
+let tq='';const tiT=mkTimer($('#tiT'));
+function tiR(){let n;do n=pick(TI);while(n===tq);tq=n;$('#tiQ').textContent=n;tiT.set([SP('답변',45)])}
+$('#tiNext').onclick=tiR;$('#tiSay').onclick=()=>say(tq);tiR();
+
+const AD=[
+ {p:'This week we\'re discussing urban planning. Some cities are banning cars from their downtown areas. Do you think this is a good policy? Why or why not?',a:['Mina','I support it. Without cars, downtown areas become safer and less polluted, and people can walk around and enjoy local shops.'],b:['James','I\'m not so sure. Many people, like the elderly or delivery workers, depend on cars, and local businesses might lose customers.']},
+ {p:'Many universities now record lectures and post them online. Given this, should attending class in person still be required? Explain your view.',a:['Sora','Recorded lectures let students review difficult material at their own pace, so attendance shouldn\'t be mandatory.'],b:['David','In-person classes encourage discussion and questions. Students who only watch videos often fall behind.']}];
+let ad=0;const adT=mkTimer($('#adT'));
+function adR(){const d=AD[ad%AD.length];$('#adQ').innerHTML=`<p class="en"><b>Professor:</b> ${d.p}</p><p class="en small"><b>${d.a[0]}:</b> ${d.a[1]}</p><p class="en small"><b>${d.b[0]}:</b> ${d.b[1]}</p><p class="small">두 학생 의견을 참고해 새로운 이유를 더해 자기 의견을 쓰세요.</p>`;adT.set([SP('작성',600)])}
+$('#adNext').onclick=()=>{ad++;adR()};adR();
+const wc=()=>{const n=$('#essay').value.trim().split(/\s+/).filter(Boolean).length;$('#wc').textContent=n+' words'+(n>=100?' ✓':'')};
+$('#essay').addEventListener('input',wc);
+
+chips($('#toeflChips'),['Listen and Repeat','Build a Sentence','Take an Interview','Academic Discussion'],i=>{['#tfLR','#tfBS','#tfTI','#tfAD'].forEach((s,k)=>$(s).hidden=k!==i)});
+
+/* ── 단어 ── */
+const W={
+ '토익 빈출':[['deadline','마감 기한'],['invoice','청구서, 송장'],['reimburse','(비용을) 환급하다'],['postpone','연기하다'],['inventory','재고'],['estimate','견적(서), 추정하다'],['mandatory','의무적인'],['renovation','보수 공사'],['contractor','시공업체, 도급업자'],['venue','(행사) 장소'],['revenue','수익'],['itinerary','여행 일정표'],['comply with','~을 준수하다'],['subsidiary','자회사'],['prior to','~ 전에']],
+ '토스·오픽 표현':[['It depends on …','~에 따라 달라요'],['I\'d say …','제 생각엔 ~인 것 같아요'],['To be honest, …','솔직히 말하면'],['Off the top of my head, …','지금 바로 떠오르는 건'],['That\'s why …','그래서 ~해요'],['In my case, …','제 경우에는'],['I\'m really into …','~에 푹 빠져 있어요'],['It was a blast.','정말 신났어요'],['I couldn\'t believe it.','믿기지 않았어요'],['All in all, …','대체로, 결론적으로']],
+ '토플 학술':[['hypothesis','가설'],['abundant','풍부한'],['phenomenon','현상'],['consequently','결과적으로'],['distinguish','구별하다'],['sustain','유지하다, 지탱하다'],['inevitable','피할 수 없는'],['adapt','적응하다'],['evidence','증거'],['decline','감소(하다), 거절하다']]};
+const decks=Object.keys(W);
+let dk=0,wi=0,known=new Set(store.get('eng-known',[]));
+const list=()=>W[decks[dk]].filter(x=>!$('#wHide').checked||!known.has(x[0]));
+function wR(){const l=list();$('#wCard').classList.remove('flip');const all=W[decks[dk]],k=all.filter(x=>known.has(x[0])).length;$('#wN').textContent=`외운 단어 ${k} / ${all.length}`;if(!l.length){$('#wW').textContent='다 외웠어요!';$('#wM').textContent='표시를 지우면 다시 볼 수 있어요';$('#wCard').classList.add('flip');return}const x=l[wi%l.length];$('#wW').textContent=x[0];$('#wM').textContent=x[1]}
+const cur=()=>{const l=list();return l.length?l[wi%l.length]:null};
+$('#wCard').onclick=()=>$('#wCard').classList.toggle('flip');
+$('#wSay').onclick=()=>{const x=cur();if(x)say(x[0])};
+$('#wNo').onclick=()=>{wi++;wR()};
+$('#wYes').onclick=()=>{const x=cur();if(!x)return;known.add(x[0]);store.set('eng-known',[...known]);if(!$('#wHide').checked)wi++;wR()};
+$('#wHide').onchange=()=>{wi=0;wR()};
+$('#wReset').onclick=()=>{known.clear();store.set('eng-known',[]);wi=0;wR()};
+chips($('#wChips'),decks,i=>{dk=i;wi=0;wR()});
+wR();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('textarea').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
