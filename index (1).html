@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영어 시험 연습장</title>
+<meta name="claude:search" content="토익스피킹, 오픽, 토익, 토플을 한곳에서 연습하는 영어 공부 사이트. 유형별 문제 수백 개와 모범답안, 준비·답변 타이머, 문법 퀴즈, 듣기 연습, 문장 배열, 에세이 단어 수 세기, 예문이 있는 단어 카드를 제공한다. 파란 헤더와 큰 원형 타이머가 있는 모바일용 학습 앱 형태.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f3fd6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="영어연습장">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0e1c);--ink:light-dark(#0b0b10,#eef1ff);--mut:light-dark(#4a5270,#a8b0cc);--band:#1f3fd6;--soft:light-dark(#eef2ff,#141a33);--line:light-dark(#d5dbf2,#2a3150);--acc:#ff5a36;--ok:light-dark(#0a8a52,#3fd18f);--bad:light-dark(#d4321c,#ff7a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+.en,.num{font-family:"Space Grotesk","Noto Sans KR",sans-serif}
+button,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:8px 14px;cursor:pointer;font-weight:500}
+button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--band);border-color:var(--band);color:#fff}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding:22px 0 0}
+header .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+header h1{font-size:clamp(28px,7vw,44px);font-weight:700;letter-spacing:-.02em}
+header p{margin:6px 0 0;opacity:.88;font-size:15px}
+.spd{display:flex;align-items:center;gap:6px;font-size:14px}
+.spd select{min-height:40px;border-radius:10px;border:0;padding:0 8px;background:#fff;color:#0b0b10;font-size:16px}
+nav{display:flex;gap:6px;margin-top:18px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 18px;border-radius:14px 14px 0 0;font-weight:700;font-size:16px;opacity:.8}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div><h1>영어 시험 연습장</h1><p>토스 · 오픽 · 토익 · 토플, 타이머 켜고 바로 말하고 풀기</p></div>
+      <label class="spd">읽어주기 속도
+        <select id="rate"><option value="0.8">느리게</option><option value="0.95" selected>보통</option><option value="1.1">빠르게</option></select>
+      </label>
+    </div>
+    <nav aria-label="시험 선택">
+      <a href="#tos">토스</a><a href="#opic">오픽</a><a href="#toeic">토익</a><a href="#toefl">토플</a><a href="#words">단어</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding:20px 0 48px}
+section>.wrap>h2{font-size:clamp(24px,5vw,32px);margin-bottom:4px}
+.lead{color:var(--mut);margin:0 0 14px;font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:thin}
+.chip{flex:none;border-radius:999px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--soft);border-radius:18px;padding:18px}
+.q{font-size:17px}
+.q .en{font-size:18px;line-height:1.5}
+.q table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.q td,.q th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.q .x{text-decoration:line-through;color:var(--mut)}
+.tag{display:inline-block;background:var(--acc);color:#fff;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700;margin-bottom:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row button{flex:1 1 auto}
+.tm{position:relative;width:min(220px,62vw);aspect-ratio:1;margin:4px auto 0}
+.tm svg{width:100%;height:100%;transform:rotate(-90deg)}
+.tm circle{fill:none;stroke-width:9}
+.trk{stroke:var(--line)}
+.arc{stroke:var(--band);stroke-linecap:round;transition:stroke-dashoffset .1s linear}
+[data-ph=sp] .arc{stroke:var(--acc)}
+.tmt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.tmt b{font-size:15px;color:var(--mut)}
+.tmt span{font:700 56px/1 "Space Grotesk",sans-serif}
+.steps{display:flex;gap:4px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+.steps i{font-style:normal;font-size:12px;padding:3px 8px;border-radius:999px;background:var(--bg);color:var(--mut)}
+.steps i.on{background:var(--ink);color:var(--bg)}
+textarea{width:100%;min-height:110px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:10px;font-size:16px;resize:vertical}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+.tip{font-size:15px}
+.tip p{margin:.4em 0}
+.small{font-size:13px;color:var(--mut)}
+</style>
+<style>
+main{padding:20px 0 48px}
+section>.wrap>h2{font-size:clamp(24px,5vw,32px);margin-bottom:4px}
+.lead{color:var(--mut);margin:0 0 14px;font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:thin}
+.chip{flex:none;border-radius:999px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--soft);border-radius:18px;padding:18px}
+.q{font-size:17px}
+.q .en,.en.q{font-size:18px;line-height:1.5}
+.q table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.q td,.q th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+.q .x{text-decoration:line-through;color:var(--mut)}
+.tag{display:inline-block;background:var(--acc);color:#fff;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700;margin-bottom:8px}
+.cnt{float:right;font-size:13px;color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row button{flex:1 1 auto}
+.tm{position:relative;width:min(220px,62vw);aspect-ratio:1;margin:4px auto 0}
+.tm svg{width:100%;height:100%;transform:rotate(-90deg)}
+.tm circle{fill:none;stroke-width:9}
+.trk{stroke:var(--line)}
+.arc{stroke:var(--band);stroke-linecap:round;transition:stroke-dashoffset .1s linear}
+[data-ph=sp] .arc{stroke:var(--acc)}
+.tmt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.tmt b{font-size:15px;color:var(--mut)}
+.tmt span{font:700 56px/1 "Space Grotesk",sans-serif}
+.steps{display:flex;gap:4px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+.steps i{font-style:normal;font-size:12px;padding:3px 8px;border-radius:999px;background:var(--bg);color:var(--mut)}
+.steps i.on{background:var(--ink);color:var(--bg)}
+textarea{width:100%;min-height:110px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:10px;font-size:16px;resize:vertical}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+.mdl{border:2px solid var(--band);border-radius:14px;padding:10px 14px;background:var(--bg)}
+.mdl summary{color:var(--band)}
+:root[data-theme=dark] .mdl summary{color:#8ea2ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mdl summary{color:#8ea2ff}}
+.mdl p{margin:.5em 0}
+.mdl button{min-height:40px;font-size:14px}
+.tip{font-size:15px}
+.tip p{margin:.4em 0}
+.small{font-size:13px;color:var(--mut)}
+</style>
+<main>
+<section id="tos"><div class="wrap">
+  <h2>토익스피킹</h2>
+  <p class="lead">유형을 고르고 <b>시작</b>을 누르면 준비 → 답변 시간이 자동으로 넘어가요. 먼저 혼자 답해 본 다음 <b>모범답안</b>을 펼쳐 비교하고 따라 읽어 보세요.</p>
+  <div class="chips" id="tosChips"></div>
+  <div class="grid">
+    <div class="card"><span class="cnt num" id="tosN"></span><div class="q" id="tosQ"></div>
+      <div class="row"><button id="tosSay">🔊 듣기</button><button id="tosNext">다음 문제</button></div>
+      <div id="tosM"></div>
+      <details><summary>답변 틀 · 팁</summary><div class="tip" id="tosTip"></div></details>
+    </div>
+    <div class="card"><div id="tosT"></div>
+      <label class="small" for="tosNote">메모 (키워드만 적어 보세요)</label><textarea id="tosNote"></textarea></div>
+  </div>
+</div></section>
+
+<section id="opic" hidden><div class="wrap">
+  <h2>오픽</h2>
+  <p class="lead">주제를 고르면 문제가 나와요. 한 답변에 1분 30초~2분이 목표예요. 모범답안은 예시니까 내 상황에 맞게 바꿔서 말해 보세요.</p>
+  <div class="chips" id="opicChips"></div>
+  <div class="grid">
+    <div class="card"><span class="cnt num" id="opicN"></span><div class="q" id="opicQ"></div>
+      <div class="row"><button id="opicSay">🔊 듣기</button><button id="opicNext">다음 문제</button></div>
+      <div id="opicM"></div>
+      <details><summary>답변 흐름</summary><div class="tip">
+        <p><b>1. 첫 문장으로 바로 답하기</b> — <span class="en">Well, I live in an apartment near …</span></p>
+        <p><b>2. 묘사·경험 3~4문장</b> — 언제, 어디서, 누구와, 무엇을</p>
+        <p><b>3. 느낀 점</b> — <span class="en">It was such a relief. / I was really surprised.</span></p>
+        <p><b>4. 마무리</b> — <span class="en">Anyway, that's about it.</span></p>
+        <p><b>롤플레이</b> — 인사 → 상황 설명 → 질문 3~4개 또는 대안 2~3개 → 감사 인사</p>
+        <p class="small">시간 버는 말: <span class="en">Let me think… / To be honest, … / What I mean is …</span></p>
+        <p class="small">시험 정보: 약 40분, 15문항 안팎. 사전 설문(Background Survey)에서 고른 주제와 난이도에 맞춰 문제가 나와요.</p>
+      </div></details>
+    </div>
+    <div class="card"><div id="opicT"></div>
+      <label class="small" for="opicNote">메모</label><textarea id="opicNote"></textarea></div>
+  </div>
+</div></section>
+
+<section id="toeic" hidden><div class="wrap">
+  <h2>토익</h2>
+  <p class="lead">문법(Part 5)과 응답 듣기(Part 2)를 연습해요. 점수는 이 화면에서만 세요.</p>
+  <div class="chips" id="toeicChips"></div>
+  <div class="card" id="p5">
+    <div class="small num" id="p5s"></div>
+    <p class="q en" id="p5q"></p>
+    <div id="p5o" class="opts"></div>
+    <p id="p5e" class="tip" hidden></p>
+    <div class="row"><button id="p5n" class="pri">다음 문제</button></div>
+  </div>
+  <div class="card" id="p2" hidden>
+    <div class="small num" id="p2s"></div>
+    <p class="q">질문과 보기 3개를 들려줘요. 가장 알맞은 응답을 고르세요.</p>
+    <div class="row"><button id="p2say" class="pri">🔊 문제 듣기</button></div>
+    <div class="row" id="p2o"></div>
+    <div id="p2e" class="tip" hidden></div>
+    <div class="row"><button id="p2n">다음 문제</button></div>
+  </div>
+</div></section>
+<style>
+.opts{display:grid;gap:8px}
+.opt{text-align:left;width:100%}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+</style>
+
+<section id="toefl" hidden><div class="wrap">
+  <h2>토플</h2>
+  <p class="lead">2026년 1월 개편된 형식 기준이에요. 스피킹은 Listen and Repeat·Take an Interview, 라이팅은 Build a Sentence·Academic Discussion을 연습해요.</p>
+  <div class="chips" id="toeflChips"></div>
+
+  <div class="card tf" id="tfLR">
+    <span class="tag">Listen and Repeat</span><span class="cnt num" id="lrN"></span>
+    <p class="q">문장을 한 번 듣고, 들은 그대로 따라 말하세요. 다 말한 다음 문장을 확인해요.</p>
+    <p class="q en" id="lrS" hidden></p>
+    <div class="row"><button id="lrSay" class="pri">🔊 듣기</button><button id="lrShow">문장 보기</button><button id="lrNext">다음</button></div>
+  </div>
+
+  <div class="card tf" id="tfBS" hidden>
+    <span class="tag">Build a Sentence</span><span class="cnt num" id="bsN"></span>
+    <p class="q en" id="bsC"></p>
+    <div class="bs" id="bsA" aria-label="내가 만든 문장"></div>
+    <div class="row" id="bsP"></div>
+    <p id="bsF" class="tip"></p>
+    <div class="row"><button id="bsChk" class="pri">정답 확인</button><button id="bsNext">다음</button></div>
+  </div>
+
+  <div class="grid tf" id="tfTI" hidden>
+    <div class="card"><span class="tag">Take an Interview</span><span class="cnt num" id="tiN"></span>
+      <p class="q en" id="tiQ"></p>
+      <div class="row"><button id="tiSay">🔊 질문 듣기</button><button id="tiNext">다음 질문</button></div>
+      <div id="tiM"></div>
+      <p class="small">실제 시험은 준비 시간 없이 바로 답해요. 타이머는 연습용 45초예요.</p>
+    </div>
+    <div class="card"><div id="tiT"></div><label class="small" for="tiNote">메모</label><textarea id="tiNote"></textarea></div>
+  </div>
+
+  <div class="tf" id="tfAD" hidden>
+    <div class="card"><span class="tag">Academic Discussion</span><span class="cnt num" id="adN"></span><div class="q" id="adQ"></div>
+      <div class="row"><button id="adNext">다음 주제</button></div>
+      <div id="adM"></div></div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card"><label class="small" for="essay">내 답변 — 100단어 이상 목표</label><textarea id="essay" class="en" style="min-height:220px"></textarea>
+        <p class="num" id="wc">0 words</p></div>
+      <div class="card"><div id="adT"></div></div>
+    </div>
+  </div>
+</div></section>
+<style>
+.bs{min-height:56px;border:1.5px dashed var(--line);border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;background:var(--bg)}
+.bs button,#bsP button{flex:none;font-family:"Space Grotesk",sans-serif}
+.bs button{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+</style>
+
+<section id="words" hidden><div class="wrap">
+  <h2>단어 카드</h2>
+  <p class="lead">카드를 누르면 뜻과 예문이 나와요. 외운 단어는 이 기기에 표시해 둬요.</p>
+  <div class="chips" id="wChips"></div>
+  <button class="wc" id="wCard" aria-live="polite"><span class="w en" id="wW"></span><span class="m" id="wM"></span><span class="ex en" id="wE"></span></button>
+  <div class="row"><button id="wSay">🔊 발음·예문</button><button id="wNo">모르겠어요</button><button id="wYes" class="pri">외웠어요</button></div>
+  <p class="small num" id="wN"></p>
+  <label class="small"><input type="checkbox" id="wHide" checked> 외운 단어 숨기기</label>
+  <button id="wReset" style="margin-left:8px;min-height:36px;font-size:14px">외운 표시 모두 지우기</button>
+</div></section>
+<style>
+.wc{display:grid;place-content:center;gap:10px;width:100%;min-height:250px;border-radius:22px;border:0;background:var(--band);color:#fff;text-align:center;padding:20px}
+.wc .w{font-size:clamp(28px,8vw,44px);font-weight:700}
+.wc .m{font-size:20px;opacity:0;transition:opacity .2s}
+.wc .ex{font-size:16px;opacity:0;transition:opacity .2s;font-weight:400}
+.wc.flip .m,.wc.flip .ex{opacity:.95}
+</style>
+</main>
+
+<script>
+{
+const D_TOS={
+q12:[
+`Welcome to Riverside Hardware's weekly update. This week only, all power tools, garden supplies, and outdoor furniture are twenty percent off. Visit our store on Main Street, call us at the number on our website, or order online for free delivery.`,
+`Attention, passengers. Due to heavy snow, the nine o'clock train to Busan has been delayed by thirty minutes. Please check the departure board, listen for further announcements, and visit the information desk if you need assistance.`,
+`Thank you for attending today's safety training. In this session, we will review proper helmet use, fall protection, and emergency procedures. Before we begin, please make sure you have signed the attendance sheet at the back of the room.`,
+`Are you looking for a reliable moving company? At Swift Movers, our trained staff will pack, load, and deliver your belongings safely. We offer free estimates, flexible scheduling, and secure storage. Call us today to book your move.`,
+`Good evening, and welcome to tonight's charity concert. Before the show begins, please turn off your mobile phones, locate the nearest exit, and remain seated during the performance. Refreshments will be served in the lobby during the intermission.`,
+`In local news, the city council has approved plans for a new public library downtown. The building will include study rooms, a children's reading area, and a rooftop garden. Construction is expected to begin next spring and finish within two years.`,
+`Thank you for calling Blue Sky Airlines. Our office hours are Monday through Friday, from eight a.m. to six p.m. If you would like to change a reservation, check your flight status, or request a refund, please stay on the line.`,
+`Here is this week's weather forecast. Tomorrow will be sunny and mild, with a high of eighteen degrees. However, strong winds and heavy rain are expected on Thursday and Friday, so drivers should be extra careful on the roads.`,
+`Welcome to the Hanbit Science Museum. On the first floor, you'll find our dinosaur exhibit, gift shop, and café. Guided tours begin every hour at the main entrance. For your safety, please do not touch the displays unless a sign says otherwise.`,
+`Attention, shoppers. Our store will be closing in fifteen minutes. Please bring your final purchases to the checkout counters at the front of the store. Don't forget that members can earn double points on electronics, kitchenware, and furniture this weekend.`
+],
+q34:[
+{k:'공사 현장. 안전모와 조끼를 입은 작업자 두 명이 도면을 함께 보고 있고, 한 명이 손가락으로 무언가를 가리켜요. 뒤쪽에 크레인과 철근 더미가 있어요.',w:'hard hats · safety vests · blueprint · crane · a pile of steel bars',
+a:`This is a picture of a construction site. The first thing I see is two workers wearing hard hats and safety vests. They are looking at a blueprint together, and one of them is pointing at something on the paper. In the background, I can see a tall crane and a pile of steel bars on the ground. It seems like they are checking the plan before they start working.`},
+{k:'카페 안. 창가에서 한 여성이 노트북으로 일하고, 카운터에서는 바리스타가 커피를 만들고 있어요. 벽에 메뉴판이 걸려 있어요.',w:'by the window · laptop · barista · counter · menu board',
+a:`This picture was taken inside a café. On the left, a woman is sitting by the window and working on her laptop. She has a cup of coffee next to her. On the right, a barista is making coffee behind the counter. In the background, there is a large menu board on the wall. Overall, it looks like a calm and relaxing afternoon.`},
+{k:'야외 시장. 사람들이 과일 가판대 앞에 줄 서 있고, 앞치마를 두른 상인이 봉투에 사과를 담고 있어요. 위에 줄무늬 차양이 있어요.',w:'outdoor market · fruit stand · waiting in line · vendor · apron · awning',
+a:`This is a picture of an outdoor market. In the middle of the picture, several people are waiting in line in front of a fruit stand. A vendor wearing an apron is putting some apples into a bag for a customer. Above the stand, there is a striped awning that protects the fruit from the sun. It seems like the market is very busy today.`},
+{k:'회의실. 네 사람이 테이블에 둘러앉아 있고, 한 남자가 스크린 앞에 서서 그래프를 가리키며 발표하고 있어요. 테이블에 노트북과 커피잔이 있어요.',w:'meeting room · presentation · screen · graph · laptops',
+a:`This picture shows a business meeting in an office. A man in a suit is standing in front of a screen and pointing at a graph. He seems to be giving a presentation. Four people are sitting around a long table and listening to him carefully. On the table, I can see some laptops, documents, and coffee cups. It looks like they are discussing sales results.`},
+{k:'공원. 벤치에 노부부가 앉아 있고, 앞쪽 길에서 아이가 자전거를 타요. 강아지를 산책시키는 사람도 있어요. 나무가 많고 맑은 날이에요.',w:'park · bench · elderly couple · riding a bike · walking a dog',
+a:`This is a picture of a park on a sunny day. On the right side, an elderly couple is sitting on a bench and chatting. In front of them, a little boy is riding a bike along the path. On the left, a woman is walking her dog. In the background, there are many tall green trees. It looks like a peaceful weekend afternoon.`},
+{k:'공항 체크인 카운터. 여행객들이 캐리어를 끌고 줄을 서 있고, 직원이 여권을 확인하고 있어요. 위에 출발 안내 전광판이 있어요.',w:'check-in counter · suitcases · passport · airline employee · departure board',
+a:`This picture was taken at an airport. In the foreground, many travelers are standing in line with their suitcases. At the check-in counter, an airline employee is checking a man's passport. Above the counter, there is a large departure board showing flight information. It seems like a lot of people are going on vacation.`},
+{k:'도서관. 학생들이 긴 책상에 앉아 공부하고 있고, 한 여학생이 책장에서 책을 꺼내고 있어요. 천장에 조명이 줄지어 있어요.',w:'library · long desk · studying · bookshelf · taking out a book',
+a:`This is a picture of a library. Several students are sitting at a long wooden desk. Some of them are reading books, and others are typing on their laptops. On the right, a young woman is taking a book off a bookshelf. There are rows of lights on the ceiling. Everyone looks very focused, so it must be exam season.`},
+{k:'식당 주방. 흰 모자를 쓴 요리사 두 명이 일하고 있어요. 한 명은 채소를 썰고, 한 명은 팬에 볶고 있어요. 선반에 냄비와 그릇이 쌓여 있어요.',w:'kitchen · chefs · white hats · chopping vegetables · frying pan · shelves',
+a:`This picture shows a restaurant kitchen. Two chefs in white uniforms and hats are cooking. The chef on the left is chopping vegetables on a cutting board. The other chef is stirring something in a frying pan. Behind them, there are shelves full of pots and plates. It looks like they are getting ready for the dinner rush.`}
+],
+q57:[
+{i:'Imagine that a marketing firm is doing research in your country. You have agreed to participate in a telephone interview about movies.',
+q:['How often do you go to the movies, and who do you usually go with?','What kind of movies do you like to watch, and why?','Do you prefer to watch movies at a theater or at home? Why?'],
+a:[`I go to the movies about once a month, and I usually go with my friends. We like to watch a movie on Saturday nights.`,
+`I like to watch action movies because they are exciting and help me relieve stress after a long week at work.`,
+`I prefer to watch movies at a theater for two reasons. First, the big screen and sound system make the movie much more exciting. Second, I can focus better because there are no distractions like my phone. That's why I usually go to the theater.`]},
+{i:'Imagine that a friend is moving to your neighborhood. You are talking on the phone about grocery shopping.',
+q:['Where is the nearest grocery store, and how do you get there?','What time of day do you usually go grocery shopping?','When choosing a grocery store, what is most important to you: price, quality, or location? Why?'],
+a:[`The nearest grocery store is about ten minutes from my house. I usually walk there, but you can also take the bus.`,
+`I usually go grocery shopping in the evening after work, because the store is less crowded and some items are on sale.`,
+`For me, location is the most important. I work long hours, so I don't have much time. If the store is close to my home, I can stop by quickly whenever I need something. Also, I don't have to carry heavy bags for a long time.`]},
+{i:'Imagine that a health magazine is doing research. You have agreed to answer some questions about exercise.',
+q:['When was the last time you exercised, and what did you do?','Do you prefer to exercise alone or with others? Why?','What advice would you give to someone who wants to start exercising regularly?'],
+a:[`The last time I exercised was yesterday evening. I went jogging along the river near my house for about thirty minutes.`,
+`I prefer to exercise alone because I can choose my own schedule and pace without worrying about other people.`,
+`I would tell them to start small. For example, they can walk for twenty minutes three times a week. If they set goals that are too hard, they will give up easily. Also, it helps to exercise at the same time every day so that it becomes a habit.`]},
+{i:'Imagine that a technology company is doing research. You have agreed to participate in a telephone interview about smartphone apps.',
+q:['How many apps do you use every day, and which one do you use the most?','Have you ever paid for an app? Why or why not?','What features are most important to you when choosing a new app?'],
+a:[`I use about ten apps every day, but I use a messaging app the most because I talk with my family and coworkers on it.`,
+`No, I've never paid for an app, because I can usually find free apps that work just as well.`,
+`The most important feature for me is ease of use. If an app is complicated, I stop using it right away. Also, I care about security, because many apps ask for my personal information. So I choose apps that are simple and safe.`]},
+{i:'Imagine that a city transportation office is doing research. You have agreed to answer some questions about public transportation.',
+q:['How do you usually get to work or school?','How long does it take, and do you enjoy the trip?','What could be done to improve public transportation in your city?'],
+a:[`I usually get to work by car, but sometimes I take the subway when the traffic is really bad.`,
+`It takes about forty minutes. I don't really enjoy it because the roads are crowded in the morning.`,
+`I think the city should run buses more often, especially during rush hour. Right now, people sometimes wait more than fifteen minutes for a bus. Also, it would be helpful to have more bus lanes, so buses don't get stuck in traffic. Then more people would use public transportation.`]},
+{i:'Imagine that a publishing company is doing research. You have agreed to participate in a telephone interview about reading.',
+q:['When did you last read a book, and what was it about?','Do you prefer paper books or e-books? Why?','Do you think people read less than they did in the past? Why?'],
+a:[`I read a book last month. It was about how to manage time and money more effectively.`,
+`I prefer paper books because my eyes get tired when I look at a screen for a long time.`,
+`Yes, I think people read less than before. These days, people spend a lot of time watching short videos and using social media. These are faster and more fun, so people don't have the patience to read long books. However, many people still read articles online.`]},
+{i:'Imagine that a travel company is doing research. You have agreed to participate in a telephone interview about vacations.',
+q:['When was your last vacation, and where did you go?','Who do you usually go on vacation with?','Would you prefer a vacation in a big city or in the countryside? Why?'],
+a:[`My last vacation was in September. I went to Jeju Island and stayed there for three days.`,
+`I usually go on vacation with my family, because we enjoy the same activities, like hiking and trying local food.`,
+`I would prefer a vacation in the countryside. I live in a busy city and work at a noisy construction site, so I want some peace and quiet on vacation. In the countryside, I can enjoy fresh air and beautiful nature. It really helps me recharge.`]},
+{i:'Imagine that a marketing firm is doing research. You have agreed to participate in a telephone interview about online shopping.',
+q:['How often do you shop online, and what do you usually buy?','What was the last thing you bought online?','What are the disadvantages of shopping online?'],
+a:[`I shop online about twice a week. I usually buy clothes, snacks, and household items.`,
+`The last thing I bought online was a pair of running shoes. It arrived the next day.`,
+`One disadvantage is that you can't see or touch the product before you buy it. For example, clothes sometimes don't fit, so I have to return them, which is annoying. Another problem is that it's easy to spend too much money, because buying things only takes one click.`]}
+],
+q810:[
+{t:'Construction Safety Workshop',sub:'Saturday, March 14 · Hanbit Training Center · Fee: $50 (lunch included)',
+r:[['9:00–10:00','Opening talk: Safety trends (Dr. Kim Min-ji)'],['10:00–11:30','Workshop: Fall protection (Park Joon-ho)'],['11:30–12:30','Lunch'],['12:30–2:00','Workshop: Heavy equipment safety',1],['2:00–3:00','Panel: Site accident case studies']],
+q:['Hi, I\'m thinking of attending. What date is the workshop, and where will it be held?','I heard that lunch costs extra. Is that right?','I\'m interested in hands-on sessions. Can you tell me about all the workshops on the schedule?'],
+a:[`The workshop is on Saturday, March fourteenth, and it will be held at the Hanbit Training Center.`,
+`I'm afraid that's not correct. The registration fee is fifty dollars, and lunch is included, so you don't need to pay extra.`,
+`Sure. There were originally two workshops. First, there is a workshop on fall protection from ten to eleven thirty, led by Park Joon-ho. Second, there was supposed to be a workshop on heavy equipment safety at twelve thirty, but unfortunately, it has been canceled.`]},
+{t:'Daniel Cho — Business Trip to Tokyo',sub:'',
+r:[['Mon 8:10 AM','Depart Incheon (Flight KE703), arrive 10:30 AM'],['Mon 2:00 PM','Meeting with Sakura Design'],['Tue 10:00 AM','Factory tour'],['Tue 7:00 PM','Dinner with client (Ginza)'],['Wed 1:30 PM','Return flight']],
+q:['What time does my flight leave on Monday, and what\'s the flight number?','I\'ll have the whole day free on Tuesday, right?','Could you tell me what I\'m doing on Monday after I arrive?'],
+a:[`Your flight leaves Incheon at eight ten a.m. on Monday, and the flight number is KE seven-oh-three.`,
+`Actually, no. On Tuesday, you have a factory tour at ten a.m., and then you have dinner with a client in Ginza at seven p.m.`,
+`Sure. Your flight arrives in Tokyo at ten thirty a.m. After that, you have a meeting with Sakura Design at two p.m. That's the only event on Monday, so you'll have some free time in the evening.`]},
+{t:'Job Interview Schedule — Site Engineer Position',sub:'Friday, June 5 · Room 301 · Interviewer: Ms. Lee',
+r:[['9:30','Kim Ha-neul (2 yrs experience)'],['10:30','Choi Min-su (new graduate)',1],['11:30','Jung Ye-jin (5 yrs experience)'],['1:30','Group interview: all remaining candidates'],['3:00','Final review meeting']],
+q:['Hi, this is Ms. Lee. What room are the interviews in, and when is the first one?','I think I\'m meeting Choi Min-su at 10:30. Is that correct?','Can you tell me about the candidates who have work experience?'],
+a:[`The interviews will be held in Room three-oh-one, and the first one starts at nine thirty a.m.`,
+`Actually, I'm sorry, but Choi Min-su's interview at ten thirty has been canceled. So you will have some free time then.`,
+`Sure. There are two candidates with work experience. First, Kim Ha-neul has two years of experience, and her interview is at nine thirty. Second, Jung Ye-jin has five years of experience, and her interview is at eleven thirty.`]},
+{t:'Cooking Classes — Greenwood Community Center',sub:'Fee: $20 per class · Members get 10% off',
+r:[['Mon 7 PM','Korean home cooking (Chef Park)'],['Wed 7 PM','Easy Italian pasta (Chef Rossi)'],['Thu 6 PM','Baking for beginners (Chef Kim)'],['Sat 10 AM','Healthy lunch boxes (Chef Park)'],['Sat 2 PM','Holiday desserts (Chef Kim)']],
+q:['How much does each class cost?','I can only come in the morning. Is there a morning class?','I really like Chef Kim. Can you tell me about all the classes she teaches?'],
+a:[`Each class costs twenty dollars, but if you are a member, you get a ten percent discount.`,
+`Yes, there is one. On Saturday at ten a.m., Chef Park teaches a class on healthy lunch boxes.`,
+`Sure. Chef Kim teaches two classes. First, there is a baking class for beginners on Thursday at six p.m. Second, she teaches a holiday desserts class on Saturday at two p.m.`]},
+{t:'Annual Sales Conference',sub:'Grand Hotel · Thursday, October 22',
+r:[['9:00','Welcome speech (CEO Yoon)'],['9:30','Presentation: New product launch'],['11:00','Workshop: Customer service skills'],['12:00','Lunch (Hotel restaurant)'],['1:30','Workshop: Online marketing'],['3:00','Awards ceremony']],
+q:['Where is the conference, and what time does it start?','I heard the CEO is giving the closing speech. Is that right?','What workshops are there in the afternoon?'],
+a:[`The conference will be held at the Grand Hotel, and it starts at nine a.m. on Thursday, October twenty-second.`,
+`Actually, no. CEO Yoon is giving the welcome speech at nine a.m. The conference ends with an awards ceremony at three.`,
+`There is one workshop in the afternoon. At one thirty, there is a workshop on online marketing. After that, at three, there is an awards ceremony. There's also a workshop on customer service skills, but that one is in the morning at eleven.`]}
+],
+q11:[
+{q:'Some people think it is better for young employees to work at a large company. Others prefer a small company. Which do you prefer and why?',
+a:`I think it is better for young employees to work at a large company for two reasons. First, large companies usually have well-organized training programs. New employees can learn the basics step by step from experienced coworkers. Second, large companies offer more stability. For example, in my case, I work on a big construction project, and I can learn how many different teams work together on one site. This kind of experience is hard to get at a small company. Therefore, I believe a large company is a better place to start a career.`},
+{q:'Do you agree or disagree with the following statement? Working from home is more productive than working in an office.',
+a:`I disagree with the statement. First, it is easy to get distracted at home. There are many things like the TV, the bed, and family members that can interrupt your work. Second, communication is much faster in an office. For example, when I have a problem at work, I can just walk over to my manager's desk and solve it in five minutes. If I worked from home, I would have to send messages and wait for a reply. For these reasons, I think working in an office is more productive.`},
+{q:'What is the most important quality for a team leader: communication skills, technical knowledge, or decisiveness? Give reasons.',
+a:`I think communication skills are the most important quality for a team leader. First, a leader has to explain goals and schedules clearly. If team members don't understand the plan, mistakes will happen. Second, good communication builds trust. For example, when I was in the army, my squad leader always listened to our opinions and explained why we were doing each task. Because of that, we worked hard for him. That's why I believe communication is the key to good leadership.`},
+{q:'Do you agree or disagree with the following statement? Children should learn a foreign language at a very young age.',
+a:`I agree with the statement for two reasons. First, young children learn pronunciation very naturally. They can copy sounds easily, so they speak like native speakers. Second, learning a language early saves time later. For example, I started English in middle school, and now I still have to study for speaking tests while working full time. If I had started earlier, it would be much easier for me now. Therefore, I think children should start learning a foreign language early.`},
+{q:'Which is better for your health: exercising at a gym or exercising outdoors? Why?',
+a:`I think exercising outdoors is better for your health. First, you can get fresh air and sunlight, which is good for both your body and your mind. Second, outdoor exercise is free and flexible. For example, I go jogging along the river near my house a few times a week. I don't have to pay for a membership, and I can go whenever I want. Also, the nice view keeps me motivated. For these reasons, I prefer exercising outdoors.`},
+{q:'Some companies allow employees to choose their own working hours. Do you think this is a good idea? Why or why not?',
+a:`I think it's a good idea, with some limits. First, flexible hours help employees balance work and personal life. For example, someone can start early and leave early to avoid rush-hour traffic. Second, people work better when they can choose the time when they are most focused. However, some jobs, like construction, need everyone on site at the same time for safety and teamwork. So I believe flexible hours are a good idea for office jobs, but not for every job.`},
+{q:'Do you agree or disagree with the following statement? It is better to save money than to spend it on travel.',
+a:`I disagree with the statement. Of course, saving money is important, but travel gives us experiences that money cannot buy. First, travel helps us relieve stress. When I come back from a short trip, I feel refreshed and work better. Second, travel creates memories with the people we love. For example, my family and I still talk about our trip to Jeju Island. Those memories are more valuable than a little extra money in the bank. So I think spending some money on travel is worth it.`},
+{q:'What is the best way to learn a new skill: taking a class, learning from a coworker, or studying alone online? Why?',
+a:`I think learning from a coworker is the best way to learn a new skill, especially at work. First, a coworker can show you the real process, not just theory. Second, you can ask questions right away and get feedback. For example, when I started my job, a senior engineer showed me how to check concrete schedules and drawings on site. I learned much faster than I could from a book. Therefore, I believe learning from an experienced coworker is the most effective way.`},
+{q:'Do you agree or disagree with the following statement? Technology has made people\'s lives less stressful.',
+a:`I disagree with the statement. Technology makes many tasks faster, but it also creates new stress. First, people are always connected. Even after work, we get messages and emails, so it's hard to really rest. Second, social media makes people compare themselves with others. For example, many of my friends feel stressed when they see others' perfect lives online. For these reasons, I think technology has actually made our lives more stressful, not less.`},
+{q:'When starting a new job, which is more important: a high salary or a good work environment? Why?',
+a:`I think a good work environment is more important. First, we spend most of our day at work, so if the atmosphere is bad, we will be unhappy no matter how much money we make. Second, a good environment helps us grow. For example, at my current job, my team leader teaches me a lot and encourages me to ask questions. Because of that, I'm improving quickly. In the long run, these skills will lead to a higher salary anyway. That's why I choose a good work environment.`}
+]};
+
+const D_OPIC=[
+['자기소개',[
+['Let\'s start the interview now. Tell me a little bit about yourself.',
+`Hi, my name is Kyung-hwan Kim, and I live in Incheon. I work as an engineer on a construction site, and I'm in charge of the structural work, like concrete and steel. My job is pretty busy, but I really enjoy seeing a building go up step by step. In my free time, I like jogging and watching YouTube videos. I'm also studying English these days because I want to grow in my career. People usually say I'm responsible and easygoing. Anyway, that's a little bit about me.`]]],
+['집',[
+['Describe your home. What does it look like? How many rooms are there?',
+`I live in an apartment in Incheon. It's on the twelfth floor of a fifteen-story building. There are three bedrooms, a living room, a kitchen, and two bathrooms. When you walk in, you see the living room first. It has a big sofa, a TV, and large windows, so it gets a lot of sunlight. My room is small but cozy. I have a bed, a desk, and a computer, and that's where I study English. What I like most about my home is the view from the balcony, especially at night.`],
+['Tell me about your daily routine at home, from morning to night.',
+`On weekdays, my routine is pretty simple. I wake up around six a.m., wash up, and have a quick breakfast, usually toast and coffee. Then I leave for work. I usually get home around seven p.m. After I have dinner, I take a shower and rest for a while. I watch YouTube or check my phone. Around nine, I study English for about thirty minutes. Then I go to bed at around eleven. On weekends, it's totally different. I sleep in, clean my room, and sometimes go out to meet friends.`],
+['Has your home changed since you were young? Tell me in detail.',
+`Yes, it has changed a lot. When I was young, my family lived in a small villa with only two rooms. I had to share a room with my brother, so we fought a lot. There was no elevator, and the kitchen was very old. When I was in high school, we moved to an apartment. Now I have my own room, and everything is much more modern. We have a big refrigerator, an air conditioner, and even a robot vacuum. I'm really thankful that our home has become so comfortable.`],
+['Tell me about a time when something went wrong in your home. What happened and how did you deal with it?',
+`A few years ago, the pipe under our kitchen sink suddenly broke late at night. Water was everywhere on the floor, and I panicked at first. I quickly turned off the main water valve and put towels on the floor. Then I called a plumber, but he couldn't come until the next morning. So my family and I stayed up cleaning the water with buckets and mops. The next day, the plumber replaced the pipe. It was a stressful night, but after that, I learned where all the valves in our home are.`]]],
+['동네',[
+['Describe your neighborhood. What is it like?',
+`I live in Seo-gu, Incheon. It's a pretty quiet residential area with lots of apartment buildings. There are many convenient places nearby, like a big supermarket, a few cafés, and a hospital. My favorite place is the walking path along the stream. It's really nice to take a walk there in the evening. The neighborhood used to be a little run-down, but recently a lot of new buildings went up, so it looks much cleaner now. Overall, it's a comfortable place to live.`],
+['Tell me about a memorable experience you had in your neighborhood.',
+`I remember one winter night when it snowed really heavily. The roads were completely covered, and a car got stuck in front of my apartment building. The driver was an old man, and he looked really worried. So my neighbors and I came out and helped push the car. It took about twenty minutes, but finally the car moved. The man thanked us again and again. Afterward, one neighbor brought us hot coffee. It was cold, but I felt really warm inside. That's the moment I felt my neighborhood was a real community.`],
+['How has your neighborhood changed over the years?',
+`My neighborhood has changed a lot in the last ten years. In the past, there were many empty lots and old houses. The streets were narrow and a little dark at night. But now there are many new apartment complexes, and a new subway line was built nearby. Thanks to that, it's much easier to get around. There are also more cafés and restaurants. The only bad thing is that the traffic has gotten much worse, especially during rush hour.`]]],
+['취미·운동',[
+['You indicated that you go jogging. Where do you usually go, and when?',
+`I usually go jogging along the stream near my apartment. There's a nice path there that's about five kilometers long. I usually go in the evening, around eight p.m., after dinner. At that time, the air is cool and there are not many people. I run for about thirty to forty minutes while listening to music. On weekends, I sometimes go to a bigger park and run a longer distance. Jogging really helps me relieve stress from work.`],
+['How did you first become interested in your hobby? Tell me the story.',
+`I started jogging when I was in the army. We had to run every morning, and at first, I really hated it. But after a few months, I got used to it, and I noticed that I felt more energetic during the day. After I got out of the army, I stopped exercising for a while and gained some weight. So I decided to start jogging again. Now it's one of my favorite hobbies, and I try to run at least three times a week.`],
+['Tell me about a memorable experience you had while doing your hobby.',
+`Last year, I joined a ten-kilometer running event in Incheon for the first time. I had practiced for two months, but on the day of the race, it was really hot. Around the seventh kilometer, I felt like I couldn't run anymore. But people on the side of the road were cheering for us, and that gave me energy. I finally crossed the finish line in about fifty-five minutes. I was so proud of myself. After that, I started to set bigger goals.`],
+['What do you usually do before and after you exercise?',
+`Before I exercise, I always stretch for about five to ten minutes. I stretch my legs, back, and shoulders so I don't get hurt. I also drink some water. After I exercise, I walk slowly for a few minutes to cool down. Then I stretch again. When I get home, I take a shower and eat something with protein, like eggs or chicken. I learned that cooling down is really important, because when I skipped it, my legs were sore for days.`],
+['You indicated that you like watching movies. What kind of movies do you like and why?',
+`I like action and thriller movies the most. I enjoy them because they are exciting and full of surprises. After a long and tiring day at work, an action movie helps me forget about my stress. My favorite type of movie is one with a clever plot twist at the end. I also like Korean crime movies because the actors are really good. I usually watch movies at home on streaming services, but when a big movie comes out, I go to the theater to enjoy the big screen.`],
+['You indicated that you listen to music. What kind of music do you like, and when do you listen to it?',
+`I listen to many kinds of music, but I like K-pop and hip-hop the most. I usually listen to music when I'm driving to work or when I'm jogging. Fast songs with strong beats give me energy in the morning. At night, I prefer calm songs like ballads. They help me relax before I go to sleep. These days, I mostly listen on a streaming app, and I like making my own playlists for different moods.`]]],
+['여행',[
+['Tell me about a trip you took recently. Where did you go and what did you do?',
+`I recently went to Gangneung for two days. I went there with my family by car, and it took about three hours. On the first day, we went to the beach and walked along the sand. Then we went to a famous coffee street and had coffee with an ocean view. In the evening, we ate fresh raw fish at a local market. On the second day, we visited a lake and took lots of pictures. It was a short trip, but it was really relaxing.`],
+['What do you usually do to prepare for a trip?',
+`Before a trip, I usually start by searching for information online. I look at blogs and YouTube videos to find good places to visit and restaurants to try. Then I book a hotel and check the transportation. A few days before the trip, I make a checklist and start packing. I always pack my phone charger, a power bank, comfortable shoes, and some medicine. I also check the weather forecast so I can bring the right clothes. Being prepared makes the trip much less stressful.`],
+['Tell me about an unexpected problem you had while traveling. How did you solve it?',
+`When I traveled to Busan, I lost my wallet on the subway. I didn't notice until I tried to pay for lunch. I was really panicked because my cards and ID were inside. First, I called my bank and stopped my cards. Then I went to the subway lost and found office. Luckily, someone had turned in my wallet, and nothing was missing. I was so relieved. Since then, I always keep my wallet in a front pocket when I travel.`],
+['Describe a place you would like to visit in the future and why.',
+`I'd really like to visit Switzerland someday. I've seen so many pictures of the Alps, and the mountains and lakes look amazing. I want to take a scenic train ride through the mountains and go hiking. Also, I'm interested in Swiss architecture and how they build tunnels and bridges in such difficult terrain, because I work in construction. It would be expensive, so I'm saving money little by little. I hope I can go there in the next few years.`]]],
+['직장·학교',[
+['Tell me about your company. What does it do, and what is your role?',
+`I work for a construction company. We build large buildings like apartments and factories. I'm on the technical team, and I'm in charge of the structural work, especially the concrete frame. My job is to make schedules, check drawings, and make sure the work is done safely and on time. I also communicate with subcontractors every day. It can be stressful when there are delays, but I feel proud when I see a building finished.`],
+['Describe a typical day at work.',
+`My typical workday starts at seven a.m. with a safety meeting with the workers. After that, I check the work plan for the day and walk around the site to see the progress. In the late morning, I usually check drawings and order materials like concrete and rebar. After lunch, I have meetings with subcontractors to discuss any problems. In the afternoon, I update the schedule and write daily reports. I usually leave work around six, but when there's a concrete pour, I stay later.`],
+['Tell me about a difficult situation you experienced at work and how you handled it.',
+`Once, we had a concrete pour scheduled, but it suddenly started raining heavily that morning. If we poured the concrete in the rain, the quality could be a problem. But if we delayed it, the whole schedule would be pushed back. I quickly discussed it with my manager and the concrete supplier. We decided to postpone the pour by one day and adjust the other work instead. It was stressful, but we caught up with the schedule within a week. I learned that quick communication is really important.`]]],
+['롤플레이',[
+['I\'d like to give you a situation to act out. You want to book a table at a restaurant. Call the restaurant and ask three or four questions.',
+`Hi, I'd like to make a reservation, please. I'm thinking of coming this Saturday evening around seven. Do you have a table for four people at that time? Also, I'd like to ask a few questions. First, do you have a private room? We're celebrating my father's birthday, so we want a quiet place. Second, is there parking available near the restaurant? And lastly, can we bring our own cake? Okay, great. Then please book it under the name Kim. Thank you so much.`],
+['You have a problem. The item you ordered online arrived broken. Call the store, explain the situation, and suggest two or three alternatives.',
+`Hello, I'm calling about an order I received yesterday. I ordered a desk lamp, but when I opened the box, the glass part was completely broken. I think it was damaged during delivery. I have a few options in mind. First, could you send me a new one as soon as possible? If that's not possible, I'd like a full refund. Or, if you have a similar lamp in stock, I'm okay with exchanging it. I can send you pictures of the broken lamp. Please let me know which option works. Thank you.`],
+['Your friend invited you to a party this weekend, but you can\'t go. Call your friend, explain why, and suggest another plan.',
+`Hey, Minho, it's me. Thanks so much for inviting me to your party this Saturday. I really wanted to go, but I'm afraid I can't make it. My company just told me that I have to work this weekend because of an important concrete pour. I'm really sorry. How about this? Why don't we have dinner together next Friday instead? I'll treat you to make up for it. Or if you're free on Sunday next week, we could go watch a movie. Let me know what works for you!`],
+['You want to sign up for a gym. Call the gym and ask three or four questions about memberships.',
+`Hi, I'm interested in joining your gym, so I have a few questions. First, how much is a monthly membership, and is there a discount if I sign up for six months? Second, what are your opening hours? I usually work out after work, around eight p.m. Third, do you offer personal training? If so, how much does it cost? And lastly, are there showers and lockers available? Thank you. I think I'll stop by this weekend to look around.`],
+['You booked a hotel room, but when you arrived, there was a problem with the room. Explain the problem to the front desk and suggest some solutions.',
+`Excuse me, I just checked into room 805, but there's a problem. The air conditioner isn't working at all, and the room is really hot. Also, the room smells like cigarettes, even though I booked a non-smoking room. Could you move me to another room, please? If no other rooms are available, could you send someone to fix the air conditioner right away? Or maybe I could get a discount for tonight. I'd really appreciate your help.`]]],
+['비교·이슈',[
+['Compare how people listened to music in the past with how they do it now.',
+`In the past, people listened to music very differently. When my parents were young, they bought cassette tapes and CDs, and they listened to the radio a lot. If they wanted to hear a new song, they had to buy the whole album. Now, things have totally changed. Most people use streaming apps on their phones. We can listen to millions of songs anytime and anywhere for a monthly fee. It's much more convenient, but I think people today don't value each album as much as before.`],
+['What are some issues related to housing in your country? Why are they a concern?',
+`One of the biggest housing issues in Korea is that home prices are too high, especially in Seoul and nearby cities. Many young people can't afford to buy a house, even after working for many years. Rent and deposits are also very expensive. Because of this, many young people live with their parents longer, or they delay getting married. The government has introduced loans and public housing for young people and newlyweds, but many people say it's still not enough.`],
+['How have smartphones changed the way people communicate? Give examples.',
+`Smartphones have completely changed the way people communicate. In the past, people mostly made phone calls or sent text messages. Now we use messaging apps to chat with many people at once in group chats. We can also send photos, videos, and voice messages instantly. Video calls make it easy to talk with family far away. However, there are some downsides. People seem to talk face to face less, and sometimes friends sit together but only look at their phones.`],
+['Compare the transportation in your country now with how it was ten years ago.',
+`Transportation in Korea has improved a lot in the last ten years. Ten years ago, there were fewer subway lines, and it took a long time to travel between cities. Now there are new subway lines and express trains like the SRT, so you can get from Seoul to Busan in about two and a half hours. Also, we can check bus arrival times on our phones in real time. One thing that hasn't changed is the traffic. The roads are still really crowded during rush hour.`],
+['What are people in your country concerned about when it comes to safety at work?',
+`In Korea, safety at work is a big concern, especially in construction and manufacturing. Every year, there are serious accidents, like falls from high places and accidents with heavy equipment. Because of this, the government made stricter laws, and companies now hold safety meetings and training regularly. At my site, we have a safety briefing every morning, and everyone must wear a helmet and harness. Still, many people say that safety rules need to be followed better in practice, not just on paper.`]]]
+];
+
+const D_P5=[
+['All reports must be submitted ____ Friday at 5 p.m.',['by','until','within','among'],0,'by는 "그때까지 끝내기(마감)", until은 "그때까지 계속"이에요. 제출은 한 번에 끝나는 일이라 by.'],
+['Ms. Park was ____ promoted to project manager.',['recent','recently','recentness','more recent'],1,'be동사와 과거분사(promoted) 사이에는 부사가 들어가요.'],
+['The contractor ____ the concrete work before the inspection yesterday.',['complete','completes','had completed','will complete'],2,'어제 점검보다 더 먼저 끝난 일 → 과거완료 had completed.'],
+['Please contact the site office ____ you have any questions.',['if','unless','despite','whereas'],0,'"질문이 있으면" → 조건 접속사 if.'],
+['The proposal was rejected ____ its high cost.',['because','due to','although','so that'],1,'뒤에 명사구(its high cost)가 오므로 전치사 due to. because 뒤엔 문장이 와요.'],
+['Neither the manager ____ the engineers attended the meeting.',['or','and','nor','but'],2,'neither A nor B 짝꿍 표현.'],
+['The company is looking for an ____ engineer with five years of experience.',['experience','experienced','experiencing','experiences'],1,'명사(engineer)를 꾸미는 형용사 "경험 많은" = experienced.'],
+['Mr. Lee, ____ team won the award, will give a speech.',['who','whom','whose','which'],2,'뒤에 명사(team)가 바로 오고 "그의 팀" 의미 → 소유격 관계대명사 whose.'],
+['The shipment is expected to arrive ____ two weeks.',['within','between','among','along'],0,'기간 안에 = within.'],
+['Workers must wear helmets ____ on the construction site.',['during','while','meanwhile','throughout'],1,'while (they are) on the site에서 주어+be동사가 생략된 형태. during 뒤엔 명사가 와요.'],
+['The budget report was ____ than we had expected.',['long','longer','longest','length'],1,'than이 있으면 비교급.'],
+['Applicants should send their résumés ____ to the HR department.',['direct','directly','direction','directive'],1,'동사 send를 꾸미는 부사 directly.'],
+['The meeting has been postponed ____ further notice.',['until','by','since','at'],0,'until further notice = "추후 공지가 있을 때까지" 관용 표현.'],
+['Each of the workers ____ given a safety manual.',['are','were','was','have'],2,'Each of + 복수명사 → 단수 동사. 수동태라 was given.'],
+['If the weather ____ good tomorrow, the pouring will proceed as planned.',['is','will be','was','being'],0,'조건 부사절(if)에서는 미래 대신 현재 시제.'],
+['The project was finished ahead of schedule, ____ saved the company money.',['what','which','that','who'],1,'콤마 뒤 앞 문장 전체를 받는 계속적 용법 → which. that은 콤마 뒤에 못 써요.'],
+['We need to ____ the delivery date with the supplier.',['confirm','confirmation','confirmed','confirming'],0,'to 다음에는 동사원형.'],
+['The seminar is open to all staff, ____ of their department.',['regardless','despite','however','although'],0,'regardless of = "~와 관계없이".'],
+['The new software allows users to ____ their schedules more efficiently.',['manage','management','managing','managed'],0,'allow + 목적어 + to 동사원형.'],
+['Mr. Choi has worked at the firm ____ 2019.',['for','since','from','during'],1,'현재완료 + 시작 시점 → since. for 뒤엔 기간(five years)이 와요.'],
+['The renovation will be completed ____ the end of the month.',['in','on','by','at'],2,'완료 시한 → by the end of the month.'],
+['Customers who ____ online receive a 10% discount.',['order','orders','ordering','to order'],0,'선행사 Customers가 복수라 관계절 동사도 복수형 order.'],
+['The training session was ____ informative that everyone asked for another one.',['very','so','such','too'],1,'so + 형용사 + that ~ = 너무 ~해서 ~하다.'],
+['It was ____ a successful event that we plan to hold it again next year.',['so','very','such','too'],2,'such + a + 형용사 + 명사 + that.'],
+['Please read the instructions ____ before using the equipment.',['careful','carefully','care','cared'],1,'동사 read를 꾸미는 부사.'],
+['The director, along with her assistants, ____ arriving this afternoon.',['are','is','be','were'],1,'along with는 주어에 포함 안 돼요. 주어는 The director(단수) → is.'],
+['The marketing team is responsible ____ promoting the new product.',['to','of','for','with'],2,'be responsible for ~ = ~을 책임지다.'],
+['Our sales have increased ____ since we launched the new website.',['significant','significantly','significance','signify'],1,'동사 increased를 꾸미는 부사.'],
+['____ the heavy rain, the outdoor concert went ahead as planned.',['Although','Despite','Because','Unless'],1,'뒤에 명사구 → 전치사 despite. although 뒤엔 문장이 와요.'],
+['The manager asked that every employee ____ the survey by Monday.',['complete','completes','completed','completing'],0,'ask that + 주어 + (should) 동사원형. 그래서 complete.'],
+['Visitors are not allowed to enter the site ____ wearing a helmet.',['with','without','unless','except'],1,'"헬멧을 쓰지 않고" → without + 동명사.'],
+['The conference room is available ____ you need it for the presentation.',['whenever','whatever','whoever','wherever'],0,'"필요할 때 언제든" → whenever.'],
+['Ms. Han is the most ____ candidate for the position.',['qualify','qualified','qualification','qualifying'],1,'the most + 형용사 + 명사. "자격을 갖춘" = qualified.'],
+['The factory has been operating ____ full capacity since last month.',['in','at','on','by'],1,'at full capacity = 최대 가동으로 (관용 표현).'],
+['All employees ____ to attend the safety training next week.',['require','requiring','are required','have required'],2,'직원들이 요구받는 입장 → 수동태 are required to.'],
+['The price of steel has risen ____ 15 percent this year.',['by','to','at','for'],0,'변화의 폭(차이) → by. to는 도달한 결과값(to $900)이에요.'],
+['We will send you a confirmation email ____ your payment has been processed.',['once','during','unless','despite'],0,'"~하자마자/일단 ~하면" → 접속사 once.'],
+['The inspector found ____ problems with the building\'s structure.',['few','little','much','a little'],0,'problems는 셀 수 있는 복수명사 → few. little/much는 셀 수 없는 명사용.'],
+['Mr. Kang reviewed the drawings by ____ because his assistant was on vacation.',['he','him','his','himself'],3,'by + 재귀대명사 = 혼자서 → by himself.'],
+['The company plans to ____ its operations to Southeast Asia next year.',['expand','expansion','expansive','expanding'],0,'plan to + 동사원형.']
+];
+const D_P2=[
+['When will the concrete be delivered?',['Tomorrow at 7 a.m.','By truck, I think.','Yes, it was delivered.'],0],
+['Who\'s in charge of the site inspection?',['At the main gate.','Mr. Han from the safety team.','It took two hours.'],1],
+['Why don\'t we take a short break?',['Because it broke.','That sounds good.','In the break room.'],1],
+['Have you sent the invoice to the client?',['I\'ll do it this afternoon.','The client is in Seoul.','An invoice for two.'],0],
+['Where should I put these boxes?',['Twelve boxes.','In the storage room, please.','Next Tuesday.'],1],
+['The meeting was moved to Friday, wasn\'t it?',['A meeting room.','No, it\'s still on Thursday.','I moved last year.'],1],
+['How long will the renovation take?',['About three weeks.','It\'s very long.','The renovated lobby.'],0],
+['Would you like me to print the drawings?',['I like drawing.','Yes, two copies, please.','On the printer.'],1],
+['Which supplier did you choose?',['The one with the lowest price.','Yes, I chose it.','A supply closet.'],0],
+['Isn\'t the cafeteria closed today?',['I had a salad.','No, it\'s open until two.','Close the window, please.'],1],
+['How often do you check the equipment?',['Every morning before work.','It\'s new equipment.','Yes, I checked.'],0],
+['Could you help me move this desk?',['Sure, where do you want it?','It\'s a nice desk.','He moved to Busan.'],0],
+['What time does the train to Seoul leave?',['Platform three.','At 6:15.','About two hours.'],1],
+['Should we hire more workers or extend the deadline?',['Let\'s ask the client first.','Yes, they were hired.','The deadline was yesterday.'],0],
+['Why was the delivery late?',['There was heavy traffic.','Late in the evening.','I\'ll deliver it.'],0],
+['Who will give the presentation tomorrow?',['It\'s at 10 a.m.','I think Ms. Yoon will.','A great present.'],1],
+['Do you know where the safety manual is?',['It\'s on the shelf behind you.','Yes, it\'s very safe.','I read it manually.'],0],
+['How much does the new crane cost?',['About two hundred thousand dollars.','It can lift ten tons.','Many cranes.'],0],
+['The elevator is out of order again.',['I\'ll call the maintenance team.','In the right order.','On the fifth floor.'],0],
+['Did you finish the monthly report?',['Almost, I need one more hour.','It\'s a monthly magazine.','Report it to the police.'],0],
+['Where is the nearest bank?',['Just across the street.','I need to withdraw money.','It opens at nine.'],0],
+['Why don\'t you join us for lunch?',['I\'d love to.','Because I\'m hungry.','We had pasta.'],0],
+['Is the conference in Busan or in Seoul?',['It\'s in Seoul this year.','Yes, it is.','A three-day conference.'],0],
+['When can I expect your reply?',['By the end of the day.','Yes, I replied.','Expect the best.'],0],
+['Would you rather meet in person or online?',['Online is fine with me.','I met him yesterday.','The person in charge.'],0]
+];
+
+const D_LR=[
+'Please return your library books by Friday.',
+'The biology lab is on the third floor of the science building.',
+'You can pick up your student ID at the front desk.',
+'The orientation session starts at nine o\'clock tomorrow morning.',
+'Remember to bring a photo ID and your registration form.',
+'Most of the dormitories are within walking distance of the main campus.',
+'If you have any questions about the course, please email the teaching assistant.',
+'The cafeteria will be closed for cleaning this weekend.',
+'Students must register for classes before the end of the month.',
+'The shuttle bus runs every fifteen minutes between the campus and the train station.',
+'Your final paper should be at least ten pages long.',
+'The professor\'s office hours have been moved to Thursday afternoon.',
+'Please turn off your phone before the lecture begins.',
+'The fitness center is free for all full-time students.',
+'We are looking for volunteers to help with the science fair next month.',
+'The deadline for scholarship applications has been extended by one week.',
+'You will need a password to access the online course materials.',
+'The museum offers a discount to anyone with a valid student card.',
+'Group study rooms can be reserved up to three days in advance.',
+'Lost items can be collected at the security office on the first floor.'
+];
+const D_BS=[
+['Did you finish the lab report?','I still need to add the graphs'],
+['Where are you going this weekend?','I am visiting my cousin in the city'],
+['Why was the lecture canceled?','The professor had to attend a conference'],
+['What did you think of the new library?','It is much quieter than the old one'],
+['Can you help me with this assignment?','I can meet you after my last class'],
+['How was your trip to the museum?','It was more interesting than I expected'],
+['Are you coming to the study group tonight?','I have to work until eight o\'clock'],
+['What did the professor say about the exam?','She said it would cover the last three chapters'],
+['Why do you look so tired today?','I stayed up late finishing my essay'],
+['Have you decided on your major yet?','I am thinking about studying engineering'],
+['Where did you find that information?','I found it in an article from the library database'],
+['Do you want to grab lunch together?','I would love to but I already ate'],
+['How do you usually get to campus?','I take the bus that stops near my apartment'],
+['What should I bring to the field trip?','You should bring a notebook and comfortable shoes'],
+['Did you hear about the new parking rules?','Students can no longer park near the main hall']
+];
+const D_TI=[
+['Tell me about a class or subject you really enjoyed. Why did you like it?',
+`One class I really enjoyed was structural engineering in college. At first, it seemed difficult because there was a lot of math. But the professor always connected the theory to real buildings and bridges, so it was easy to understand why it mattered. We also did a project where we built a small bridge model and tested how much weight it could hold. That hands-on experience made the class exciting, and it's actually the reason I chose to work in construction.`],
+['Some students study best in the morning, while others prefer studying at night. When do you study best, and why?',
+`I study best in the morning. After a good night's sleep, my mind is clear and I can focus on difficult material. At night, I'm usually tired, so I read the same sentence many times without understanding it. Also, there are fewer distractions in the morning because my friends aren't sending me messages yet. So when I have an important exam, I wake up early and study for an hour or two before work.`],
+['How do you think technology will change education in the future?',
+`I think technology will make education much more personalized. For example, AI tutors will be able to check what each student doesn't understand and give them the right practice problems. Students won't have to follow the same pace as everyone else. Also, virtual reality could let students visit historical places or see how a machine works from the inside. However, I think teachers will still be important, because students need human guidance and motivation.`],
+['Describe a challenge you faced in a group project and how you handled it.',
+`In one group project in college, one team member never came to our meetings and didn't do his part. At first, the rest of us were really frustrated. Instead of complaining, I sent him a message and asked if something was wrong. It turned out he was working part-time at night and was exhausted. So we gave him a smaller task that he could do online, and he finished it on time. I learned that talking honestly is better than getting angry.`],
+['If you could live anywhere for a year to study, where would you go and why?',
+`If I could study anywhere for a year, I would go to Canada. First, I could improve my English a lot by living there every day. Second, Canada has a lot of advanced construction technology, especially for building in cold weather, so I could learn things that would help my career. Also, the nature there is beautiful, so I could go hiking and travel on weekends. It would be a great experience both for studying and for personal growth.`],
+['What is one skill that you think every university student should learn? Explain why.',
+`I think every university student should learn time management. In university, there are no parents or teachers telling you what to do every day. You have classes, assignments, part-time jobs, and social activities all at the same time. If you can't manage your time, you'll fall behind quickly. Students who learn to plan their week and set priorities do better in school, and this skill is also really important later at work.`],
+['Do you prefer working on assignments alone or with other students? Why?',
+`I generally prefer working with other students. When we work together, we can share different ideas and catch each other's mistakes. For example, in a design project, my teammate noticed a calculation error that I had completely missed. Also, explaining something to others helps me understand it better myself. Of course, group work takes more time to coordinate, but I think the results are usually better.`],
+['Tell me about a book or article that changed the way you think.',
+`I once read an article about how small daily habits lead to big results over time. It explained that if you improve by just one percent every day, you will be much better after a year. Before reading it, I thought I needed huge motivation to change. But after that, I started small, like studying English for just twenty minutes a day. That article made me realize that consistency is more important than intensity.`],
+['Some people say students should take a year off before starting university. What do you think?',
+`I think taking a year off can be a good idea for some students. During that year, they can work, travel, or volunteer and learn more about what they really want to study. That way, they won't choose a major just because of pressure from others. However, the year should be planned well. If students just stay home and do nothing, they might lose their study habits. So I support it only if students have a clear plan.`],
+['What do you usually do to relax when you feel stressed about school or work?',
+`When I feel stressed, I usually go jogging. Running for thirty minutes helps me clear my mind, and I often come up with solutions to my problems while I'm running. After that, I take a hot shower and watch something funny on YouTube. I also try to talk with my family or close friends about what's bothering me. Just sharing my feelings makes me feel much lighter.`],
+['Should universities require all students to take a public speaking class? Why or why not?',
+`Yes, I think universities should require a public speaking class. In almost every job, you need to present ideas, lead meetings, or explain things to clients. Many students are nervous about speaking in front of others, and the only way to get better is through practice. A required class gives them a safe place to practice and get feedback. Even students who are shy will become more confident, which will help them throughout their careers.`],
+['Describe a person who has had a strong influence on your studies or career.',
+`The person who influenced me the most is a senior engineer at my first company. When I started working, I didn't know much about the real construction site. He always explained things patiently, even when I asked the same question twice. He also showed me how to read drawings quickly and how to communicate with workers respectfully. Because of him, I became more confident at work, and now I try to help new employees the same way.`]
+];
+const D_AD=[
+['This week we\'re discussing urban planning. Some cities are banning cars from their downtown areas. Do you think this is a good policy? Why or why not?',
+['Mina','I support it. Without cars, downtown areas become safer and less polluted, and people can walk around and enjoy local shops.'],
+['James','I\'m not so sure. Many people, like the elderly or delivery workers, depend on cars, and local businesses might lose customers.'],
+`I understand James's concern, but I generally agree with Mina that banning cars downtown is a good policy, as long as it is done carefully. One point that hasn't been mentioned is public health. When people walk or bike instead of driving, they get more exercise in their daily lives, which can reduce health problems over time. To address James's worry, cities could allow exceptions for delivery vehicles during early morning hours and provide free shuttle buses for elderly people. Many European cities have done this successfully, and their downtown areas have actually attracted more visitors. So with the right support, a car-free downtown can benefit both residents and businesses.`],
+['Many universities now record lectures and post them online. Given this, should attending class in person still be required? Explain your view.',
+['Sora','Recorded lectures let students review difficult material at their own pace, so attendance shouldn\'t be mandatory.'],
+['David','In-person classes encourage discussion and questions. Students who only watch videos often fall behind.'],
+`In my opinion, attending class in person should still be required, at least for most courses. I agree with David that discussion is important, but I want to add another reason: in-person classes help students build relationships with professors and classmates. These connections often lead to study groups, research opportunities, and even job recommendations. That said, Sora makes a good point about reviewing material. The best solution would be to require attendance but still post recordings online, so students can use them for review. This way, students get the benefits of both learning styles.`],
+['Our topic today is the environment. Some people believe that individuals should be responsible for reducing pollution, while others think governments and companies should take the lead. What is your opinion?',
+['Jiwoo','Governments and big companies cause most pollution, so they should make the biggest changes through laws and new technology.'],
+['Emma','Individuals matter too. If everyone recycles and uses less plastic, the total impact is huge.'],
+`I believe governments and companies should take the lead, although individual actions are still valuable. Jiwoo is right that large industries produce most of the pollution, but I'd like to point out something else: government policies actually shape individual behavior. For example, when Korea started charging for plastic bags, people quickly began bringing their own bags. Without that rule, most people wouldn't have changed their habits. So rather than relying on personal choices alone, governments should create rules and incentives that make eco-friendly behavior the easy and natural choice for everyone.`],
+['In business class, we\'ve been discussing workplace culture. Do you think it is better for companies to have a formal dress code, or should employees be allowed to dress casually? Why?',
+['Hana','Casual clothing makes employees feel comfortable and more creative, which improves productivity.'],
+['Ryan','A formal dress code looks professional, especially when employees meet clients.'],
+`I think the best approach depends on the type of job. Ryan makes a good point that formal clothing creates a professional image for employees who meet clients regularly. However, for many workers, comfort and safety are more important. For example, on a construction site, workers must wear specific safety gear, and a suit would be impractical and even dangerous. Similarly, software developers who rarely meet clients can work more comfortably in casual clothes. Therefore, instead of one rule for everyone, companies should set dress codes based on each team's tasks and situations.`],
+['We\'ve been studying the impact of social media. Do you think social media has had a mostly positive or mostly negative effect on young people? Explain your reasoning.',
+['Lucas','Mostly negative. Young people compare themselves to others online, which makes them feel anxious and unhappy.'],
+['Yuna','It\'s mostly positive. Social media helps young people learn new skills and connect with others who share their interests.'],
+`I think social media has had a mostly negative effect on young people, although it does have some benefits. Lucas mentions comparison and anxiety, which is definitely a serious issue. I'd add that social media also hurts young people's ability to focus. Apps are designed to keep users scrolling through short videos, so many students find it hard to concentrate on reading or studying for long periods. While Yuna is right that people can learn new skills online, most young people use social media mainly for entertainment. Schools should teach students how to use it in a healthy way.`],
+['Today we\'re discussing technology in the classroom. Some schools have banned smartphones during the school day. Is this a good idea?',
+['Daniel','Yes. Phones distract students and lead to cyberbullying during school hours.'],
+['Seoyeon','No. Phones are useful learning tools, and students need them in emergencies.'],
+`I support banning smartphones during class time, but not for the entire school day. Daniel is right that phones are a huge distraction; even a single notification can break a student's concentration. However, Seoyeon's point about emergencies is also important. A balanced solution would be for students to keep their phones in lockers during lessons but be allowed to use them during lunch and breaks. In addition, schools could provide tablets for specific learning activities, so students still benefit from technology without the constant distraction of their personal devices.`]
+];
+
+const D_W={
+'토익 빈출':[
+['deadline','마감 기한','We must meet the deadline for the report.'],
+['invoice','청구서, 송장','Please send the invoice to our accounting team.'],
+['reimburse','(비용을) 환급하다','The company will reimburse your travel expenses.'],
+['postpone','연기하다','The meeting was postponed until next week.'],
+['inventory','재고','We need to check the inventory before ordering more.'],
+['estimate','견적(서), 추정하다','The contractor sent us a cost estimate.'],
+['mandatory','의무적인','Safety training is mandatory for all workers.'],
+['renovation','보수 공사','The lobby is closed for renovation.'],
+['contractor','시공업체, 도급업자','The contractor finished the work on time.'],
+['venue','(행사) 장소','The venue for the conference has changed.'],
+['revenue','수익','Our revenue increased by ten percent.'],
+['itinerary','여행 일정표','I emailed you the itinerary for the trip.'],
+['comply with','~을 준수하다','All staff must comply with the safety rules.'],
+['subsidiary','자회사','The firm opened a subsidiary in Vietnam.'],
+['prior to','~ 전에','Please arrive prior to the start of the meeting.'],
+['negotiate','협상하다','We negotiated a lower price with the supplier.'],
+['merger','합병','The merger will be completed next month.'],
+['candidate','후보자, 지원자','We interviewed three candidates today.'],
+['expire','만료되다','Your membership will expire at the end of May.'],
+['refund','환불(하다)','You can get a full refund within 30 days.'],
+['warranty','품질 보증(서)','This laptop comes with a two-year warranty.'],
+['attendee','참석자','Each attendee will receive a name tag.'],
+['budget','예산','The project is over budget.'],
+['shipment','배송(품)','The shipment arrived two days late.'],
+['supervisor','감독자, 상사','Report any problems to your supervisor.'],
+['facility','시설','The new facility will open next year.'],
+['quarterly','분기의','The quarterly report is due on Friday.'],
+['implement','시행하다','We will implement the new policy in March.'],
+['outstanding','미지불된; 뛰어난','There is an outstanding balance on your account.'],
+['in charge of','~을 담당하는','Ms. Yoon is in charge of the event.']],
+'토스·오픽 표현':[
+['It depends on …','~에 따라 달라요','It depends on the weather.'],
+['I\'d say …','제 생각엔 ~인 것 같아요','I\'d say about once a month.'],
+['To be honest, …','솔직히 말하면','To be honest, I don\'t cook very often.'],
+['Off the top of my head, …','지금 바로 떠오르는 건','Off the top of my head, I can think of two reasons.'],
+['That\'s why …','그래서 ~해요','That\'s why I prefer the subway.'],
+['In my case, …','제 경우에는','In my case, I work out in the morning.'],
+['I\'m really into …','~에 푹 빠져 있어요','I\'m really into jogging these days.'],
+['It was a blast.','정말 신났어요','The concert was a blast.'],
+['I couldn\'t believe it.','믿기지 않았어요','I won the prize. I couldn\'t believe it.'],
+['All in all, …','대체로, 결론적으로','All in all, it was a great trip.'],
+['Let me think …','음, 생각해 볼게요','Let me think… it was about two years ago.'],
+['What I mean is …','제 말은 ~라는 거예요','What I mean is, it\'s too expensive.'],
+['I used to …','예전엔 ~하곤 했어요','I used to play soccer every weekend.'],
+['These days, …','요즘에는','These days, I\'m studying English.'],
+['It was such a relief.','정말 다행이었어요','I found my wallet. It was such a relief.'],
+['I was totally freaked out.','완전 깜짝 놀랐어요','When the lights went out, I was totally freaked out.'],
+['As far as I know, …','제가 알기로는','As far as I know, the store opens at ten.'],
+['On top of that, …','게다가','On top of that, it\'s close to my house.'],
+['For example, …','예를 들어','For example, I go jogging by the river.'],
+['Anyway, that\'s about it.','아무튼, 이 정도예요','Anyway, that\'s about it.'],
+['I\'m not a big fan of …','~을 별로 안 좋아해요','I\'m not a big fan of spicy food.'],
+['It\'s not a big deal.','별일 아니에요','Don\'t worry, it\'s not a big deal.'],
+['I ended up …','결국 ~하게 됐어요','I ended up staying home all day.'],
+['It turned out that …','알고 보니 ~였어요','It turned out that the store was closed.'],
+['I\'m looking forward to …','~을 기대하고 있어요','I\'m looking forward to my vacation.']],
+'토플 학술':[
+['hypothesis','가설','The experiment supported the hypothesis.'],
+['abundant','풍부한','Fish are abundant in this river.'],
+['phenomenon','현상','Lightning is a natural phenomenon.'],
+['consequently','결과적으로','It rained; consequently, the game was canceled.'],
+['distinguish','구별하다','It is hard to distinguish the twins.'],
+['sustain','유지하다, 지탱하다','The beam must sustain heavy loads.'],
+['inevitable','피할 수 없는','Some delays are inevitable.'],
+['adapt','적응하다','Animals adapt to their environment.'],
+['evidence','증거','There is little evidence for that claim.'],
+['decline','감소(하다), 거절하다','The population began to decline.'],
+['significant','중요한, 상당한','There was a significant increase in sales.'],
+['indicate','나타내다, 가리키다','The data indicate a clear trend.'],
+['theory','이론','Darwin developed the theory of evolution.'],
+['species','(생물의) 종','Many species live in the rainforest.'],
+['migrate','이동하다, 이주하다','Birds migrate south in winter.'],
+['erosion','침식','Wind and water cause erosion.'],
+['component','구성 요소','Each component must be tested.'],
+['assume','가정하다, 추정하다','Scientists assume the sample is accurate.'],
+['crucial','결정적인, 매우 중요한','Water is crucial for all life.'],
+['diverse','다양한','The city has a diverse population.'],
+['emerge','나타나다, 출현하다','New problems emerged during the study.'],
+['fundamental','근본적인','This is a fundamental principle of physics.'],
+['analyze','분석하다','Researchers analyzed the results.'],
+['contradict','모순되다, 반박하다','The new data contradict earlier findings.'],
+['predominantly','대부분, 주로','The area is predominantly agricultural.']]
+};
+
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* 섞인 순서로 하나씩, 다 보면 다시 섞기 */
+function deck(n){let o=shuffle([...Array(n).keys()]),i=0;return{get cur(){return o[i]},get pos(){return i+1},n,next(){i++;if(i>=n){i=0;let p=o[n-1];o=shuffle(o);if(n>1&&o[0]===p)[o[0],o[1]]=[o[1],o[0]]}}}}
+
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=+$('#rate').value;speechSynthesis.speak(u)}catch(e){}}
+let ac;
+function beep(){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.2)}catch(e){}}
+
+/* 모범답안 상자: text는 문자열 또는 [라벨, 문장] 배열 */
+function model(id,parts,title){
+  const el=$(id);
+  if(!parts){el.innerHTML='';return}
+  const list=Array.isArray(parts)?parts:[['',parts]];
+  el.innerHTML=`<details class="mdl"><summary>${title||'모범답안 보기'}</summary>${list.map(p=>`<p class="en">${p[0]?`<b>${p[0]}</b> `:''}${p[1]}</p>`).join('')}<div class="row"><button class="sayM">🔊 모범답안 듣기</button></div></details>`;
+  el.querySelector('.sayM').onclick=()=>say(list.map(p=>p[1]).join(' ... '));
+}
+
+function mkTimer(root){
+  root.innerHTML='<div class="tm"><svg viewBox="0 0 120 120"><circle class="trk" cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg><div class="tmt"><b class="ph"></b><span class="sec num">0</span></div></div><div class="steps"></div><div class="row"><button class="go pri">시작</button><button class="sk">건너뛰기</button><button class="rs">처음으로</button></div>';
+  const arc=root.querySelector('.arc'),ph=root.querySelector('.ph'),sec=root.querySelector('.sec'),go=root.querySelector('.go'),st=root.querySelector('.steps'),C=2*Math.PI*52;
+  arc.style.strokeDasharray=C;
+  let P=[],i=0,left=0,iv=null,last=0;
+  function draw(){const p=P[i];ph.textContent=p?p[0]:'끝!';sec.textContent=Math.max(0,Math.ceil(left));arc.style.strokeDashoffset=p?C*(1-left/p[1]):C;root.dataset.ph=p?p[2]:'end';[...st.children].forEach((e,k)=>e.classList.toggle('on',k===i))}
+  function next(){beep();i++;if(i>=P.length){stop();left=0}else left=P[i][1];draw()}
+  function tick(){const n=Date.now();left-=(n-last)/1000;last=n;if(left<=0)next();else draw()}
+  function start(){if(iv)return;if(i>=P.length){i=0;left=P[0][1]}last=Date.now();iv=setInterval(tick,100);go.textContent='일시정지';beep()}
+  function stop(){clearInterval(iv);iv=null;go.textContent='시작'}
+  go.onclick=()=>iv?stop():start();
+  root.querySelector('.sk').onclick=()=>{if(i<P.length)next()};
+  root.querySelector('.rs').onclick=()=>{stop();i=0;left=P[0][1];draw()};
+  return{set(p){stop();P=p;i=0;left=p[0][1];st.innerHTML=p.map(x=>`<i>${x[0]} ${x[1]}초</i>`).join('');draw()}};
+}
+function chips(el,list,on){
+  el.innerHTML=list.map((x,i)=>`<button class="chip" aria-pressed="${i===0}" data-i="${i}">${x}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...el.children].forEach(c=>c.setAttribute('aria-pressed',c===b));on(+b.dataset.i)};
+}
+
+const tabs=['tos','opic','toeic','toefl','words'];
+function show(){const h=location.hash.slice(1),t=tabs.includes(h)?h:'tos';tabs.forEach(x=>{document.getElementById(x).hidden=x!==t;document.querySelector(`nav a[href="#${x}"]`).setAttribute('aria-current',x===t?'page':'false')});try{speechSynthesis.cancel()}catch(e){}}
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+show();
+
+/* ── 토스 ── */
+const PR=s=>['준비',s,'pr'],SP=(l,s)=>[l,s,'sp'];
+const TOS=[
+ {n:'Q1–2 문장 읽기',k:'q12',ph:[PR(45),SP('답변',45)],
+  tip:'<p>준비 시간에 한 번 소리 내어 읽어 보세요.</p><p><b>나열(A, B, and C)</b>은 앞 두 개는 올리고 마지막은 내려요.</p><p>고유명사·숫자에서 멈추지 말고, 쉼표와 마침표에서 짧게 끊어 읽어요.</p>'},
+ {n:'Q3–4 사진 묘사',k:'q34',ph:[PR(45),SP('답변',30)],
+  tip:'<p class="en">This is a picture of <b>…</b> / The first thing I see is <b>…</b> / They are <b>…ing</b> / In the background, I can see <b>…</b> / It seems like <b>…</b></p><p class="small">장소 → 가장 눈에 띄는 사람 → 동작 → 배경 → 추측 순서로 말해요.</p>'},
+ {n:'Q5–7 질문에 답하기',k:'q57',ph:[PR(3),SP('Q5',15),PR(3),SP('Q6',15),PR(3),SP('Q7',30)],
+  tip:'<p><b>Q5·6 (15초)</b>: 질문 표현을 그대로 받아 답 + 이유 한 문장.</p><p><b>Q7 (30초)</b>: 답 → 이유 두 개 → 마무리.</p><p class="en">I prefer … for two reasons. First, … Second, … That\'s why …</p>'},
+ {n:'Q8–10 정보 이용',k:'q810',ph:[['표 읽기',45,'pr'],PR(3),SP('Q8',15),PR(3),SP('Q9',15),PR(3),SP('Q10',30)],
+  tip:'<p><b>Q8</b>: 표의 정보를 문장으로 그대로.</p><p><b>Q9</b>: 잘못된 정보 바로잡기. <span class="en">I\'m afraid that\'s not correct. / Actually, …</span></p><p><b>Q10</b>: 공통점 묶어 두 개 이상. <span class="en">There are two … First, … Second, …</span></p>'},
+ {n:'Q11 의견 말하기',k:'q11',ph:[PR(45),SP('답변',60)],
+  tip:'<p class="en">I think <b>…</b> for two reasons. First, <b>…</b> For example, in my case, <b>…</b> Second, <b>…</b> Therefore, I believe <b>…</b></p><p class="small">자기 경험 예시를 하나 넣으면 60초가 금방 차요.</p>'}];
+TOS.forEach(t=>t.d=deck(D_TOS[t.k].length));
+let ti=0,tosSay='';
+const tosT=mkTimer($('#tosT'));
+function tosR(){
+  const t=TOS[ti],x=D_TOS[t.k][t.d.cur];let h='',m=null,mt='모범답안 보기';tosSay='';
+  if(t.k==='q12'){h=`<span class="tag">소리 내어 읽기</span><p class="en">${x}</p>`;tosSay=x;m=[['끊어 읽기',x.replace(/, /g,', / ').replace(/\. /g,'. // ')]];mt='끊어 읽기 표시 보기'}
+  if(t.k==='q34'){h=`<span class="tag">사진 상황</span><p>${x.k}</p><p class="small en">${x.w}</p>`;m=x.a}
+  if(t.k==='q57'){h=`<p class="en small">${x.i}</p>`+x.q.map((q,i)=>`<p class="en"><b>Q${i+5}.</b> ${q}</p>`).join('');tosSay=x.i+' ... '+x.q.join(' ... ');m=x.a.map((a,i)=>['Q'+(i+5)+'.',a])}
+  if(t.k==='q810'){h=`<p class="en"><b>${x.t}</b>${x.sub?'<br>'+x.sub:''}</p><div class="scroll"><table class="en">${x.r.map(r=>`<tr><td>${r[0]}</td><td${r[2]?' class="x"':''}>${r[1]}${r[2]?' — canceled':''}</td></tr>`).join('')}</table></div><details><summary>질문 보기 (먼저 들어 보세요)</summary>${x.q.map((q,i)=>`<p class="en">Q${i+8}. ${q}</p>`).join('')}</details>`;tosSay=x.q.join(' ... ');m=x.a.map((a,i)=>['Q'+(i+8)+'.',a])}
+  if(t.k==='q11'){h=`<p class="en">${x.q}</p>`;tosSay=x.q;m=x.a}
+  $('#tosQ').innerHTML=h;$('#tosN').textContent=`${t.d.pos} / ${t.d.n}`;
+  model('#tosM',m,mt);$('#tosTip').innerHTML=t.tip;tosT.set(t.ph);
+  $('#tosSay').hidden=!tosSay;$('#tosSay').textContent=t.k==='q12'?'🔊 모범 낭독':'🔊 질문 듣기';
+}
+chips($('#tosChips'),TOS.map(t=>t.n),i=>{ti=i;tosR()});
+$('#tosNext').onclick=()=>{TOS[ti].d.next();tosR()};
+$('#tosSay').onclick=()=>say(tosSay);
+tosR();
+
+/* ── 오픽 ── */
+const OPALL=D_OPIC.flatMap(c=>c[1].map(q=>[c[0],q[0],q[1]]));
+const OPC=[['전체',OPALL],...D_OPIC.map(c=>[c[0],c[1].map(q=>[c[0],q[0],q[1]])])];
+OPC.forEach(c=>c.d=deck(c[1].length));
+let oc=0,oq='';
+const opT=mkTimer($('#opicT'));
+function opR(){const c=OPC[oc],x=c[1][c.d.cur];oq=x[1];$('#opicQ').innerHTML=`<span class="tag">${x[0]}</span><p class="en">${x[1]}</p>`;$('#opicN').textContent=`${c.d.pos} / ${c.d.n}`;model('#opicM',x[2]);opT.set([SP('답변',120)])}
+chips($('#opicChips'),OPC.map(c=>c[0]),i=>{oc=i;opR()});
+$('#opicNext').onclick=()=>{OPC[oc].d.next();opR()};$('#opicSay').onclick=()=>say(oq);
+opR();
+
+/* ── 토익 ── */
+const p5d=deck(D_P5.length);let p5r=0,p5t=0,p5x=false;
+const p5s=()=>{$('#p5s').textContent=`문제 ${p5d.pos} / ${p5d.n} · 맞힌 개수 ${p5r} / ${p5t}`};
+function p5R(){const q=D_P5[p5d.cur];p5x=false;$('#p5q').textContent=q[0];$('#p5o').innerHTML=q[1].map((o,i)=>`<button class="opt en" data-i="${i}">(${'ABCD'[i]}) ${o}</button>`).join('');$('#p5e').hidden=true;p5s()}
+$('#p5o').onclick=e=>{const b=e.target.closest('button');if(!b||p5x)return;p5x=true;const q=D_P5[p5d.cur],k=+b.dataset.i;p5t++;if(k===q[2])p5r++;[...$('#p5o').children].forEach((c,i)=>{if(i===q[2])c.classList.add('good');else if(i===k)c.classList.add('no')});$('#p5e').innerHTML=`<span class="${k===q[2]?'ok':'bad'}">${k===q[2]?'정답!':'오답'}</span> ${q[3]}`;$('#p5e').hidden=false;p5s()};
+$('#p5n').onclick=()=>{p5d.next();p5R()};
+const p2d=deck(D_P2.length);let p2x=false;
+function p2R(){p2x=false;$('#p2o').innerHTML='ABC'.split('').map((l,i)=>`<button data-i="${i}" class="opt">(${l})</button>`).join('');$('#p2e').hidden=true;$('#p2s').textContent=`문제 ${p2d.pos} / ${p2d.n}`}
+$('#p2say').onclick=()=>{const q=D_P2[p2d.cur];say(`${q[0]} ... A. ${q[1][0]} ... B. ${q[1][1]} ... C. ${q[1][2]}`)};
+$('#p2o').onclick=e=>{const b=e.target.closest('button');if(!b||p2x)return;p2x=true;const q=D_P2[p2d.cur],k=+b.dataset.i;[...$('#p2o').children].forEach((c,i)=>{if(i===q[2])c.classList.add('good');else if(i===k)c.classList.add('no')});$('#p2e').innerHTML=`<p class="${k===q[2]?'ok':'bad'}">${k===q[2]?'정답!':'오답'}</p><p class="en"><b>${q[0]}</b></p>`+q[1].map((o,i)=>`<p class="en">(${'ABC'[i]}) ${o}</p>`).join('');$('#p2e').hidden=false};
+$('#p2n').onclick=()=>{p2d.next();p2R()};
+chips($('#toeicChips'),['Part 5 문법','Part 2 듣기'],i=>{$('#p5').hidden=i!==0;$('#p2').hidden=i!==1});
+p5R();p2R();
+
+/* ── 토플 ── */
+const lrd=deck(D_LR.length);
+function lrR(){$('#lrS').textContent=D_LR[lrd.cur];$('#lrS').hidden=true;$('#lrN').textContent=`${lrd.pos} / ${lrd.n}`}
+$('#lrSay').onclick=()=>say(D_LR[lrd.cur]);$('#lrShow').onclick=()=>{$('#lrS').hidden=false};$('#lrNext').onclick=()=>{lrd.next();lrR()};lrR();
+
+const bsd=deck(D_BS.length);let toks=[],ord=[],got=[];
+function bsR(){const b=D_BS[bsd.cur];$('#bsC').textContent='“'+b[0]+'”';$('#bsN').textContent=`${bsd.pos} / ${bsd.n}`;toks=b[1].split(' ');const id=[...toks.keys()];do ord=shuffle(id);while(toks.length>1&&ord.join()===id.join());got=[];$('#bsF').textContent='';bsD()}
+function bsD(){$('#bsA').innerHTML=got.map((k,i)=>`<button data-i="${i}">${toks[k]}</button>`).join('');$('#bsP').innerHTML=ord.filter(k=>!got.includes(k)).map(k=>`<button data-k="${k}">${toks[k]}</button>`).join('')}
+$('#bsP').onclick=e=>{const b=e.target.closest('button');if(!b)return;got.push(+b.dataset.k);bsD()};
+$('#bsA').onclick=e=>{const b=e.target.closest('button');if(!b)return;got.splice(+b.dataset.i,1);bsD()};
+$('#bsChk').onclick=()=>{const b=D_BS[bsd.cur],mine=got.map(k=>toks[k]).join(' ');$('#bsF').innerHTML=mine===b[1]?'<span class="ok">정답!</span>':`<span class="bad">아직이에요.</span> <span class="en">정답: ${b[1]}.</span>`};
+$('#bsNext').onclick=()=>{bsd.next();bsR()};bsR();
+
+const tid=deck(D_TI.length);const tiT=mkTimer($('#tiT'));
+function tiR(){const x=D_TI[tid.cur];$('#tiQ').textContent=x[0];$('#tiN').textContent=`${tid.pos} / ${tid.n}`;model('#tiM',x[1]);tiT.set([SP('답변',45)])}
+$('#tiNext').onclick=()=>{tid.next();tiR()};$('#tiSay').onclick=()=>say(D_TI[tid.cur][0]);tiR();
+
+const add=deck(D_AD.length);const adT=mkTimer($('#adT'));
+function adR(){const d=D_AD[add.cur];$('#adN').textContent=`${add.pos} / ${add.n}`;$('#adQ').innerHTML=`<p class="en"><b>Professor:</b> ${d[0]}</p><p class="en small"><b>${d[1][0]}:</b> ${d[1][1]}</p><p class="en small"><b>${d[2][0]}:</b> ${d[2][1]}</p><p class="small">두 학생 의견을 참고하되, 새로운 이유를 더해 내 의견을 쓰세요.</p>`;model('#adM',d[3],'모범답안 보기 (다 쓴 다음에)');adT.set([SP('작성',600)])}
+$('#adNext').onclick=()=>{add.next();adR()};adR();
+const wc=()=>{const n=$('#essay').value.trim().split(/\s+/).filter(Boolean).length;$('#wc').textContent=n+' words'+(n>=100?' ✓':'')};
+$('#essay').addEventListener('input',wc);
+chips($('#toeflChips'),['Listen and Repeat','Build a Sentence','Take an Interview','Academic Discussion'],i=>{['#tfLR','#tfBS','#tfTI','#tfAD'].forEach((s,k)=>$(s).hidden=k!==i)});
+
+/* ── 단어 ── */
+const decks=Object.keys(D_W);
+let dk=0,wi=0,known=new Set(store.get('eng-known',[]));
+const list=()=>D_W[decks[dk]].filter(x=>!$('#wHide').checked||!known.has(x[0]));
+const cur=()=>{const l=list();return l.length?l[wi%l.length]:null};
+function wR(){const l=list();$('#wCard').classList.remove('flip');const all=D_W[decks[dk]],k=all.filter(x=>known.has(x[0])).length;$('#wN').textContent=`외운 단어 ${k} / ${all.length}`;if(!l.length){$('#wW').textContent='다 외웠어요!';$('#wM').textContent='표시를 지우면 다시 볼 수 있어요';$('#wE').textContent='';$('#wCard').classList.add('flip');return}const x=l[wi%l.length];$('#wW').textContent=x[0];$('#wM').textContent=x[1];$('#wE').textContent=x[2]||''}
+$('#wCard').onclick=()=>$('#wCard').classList.toggle('flip');
+$('#wSay').onclick=()=>{const x=cur();if(x)say(x[0]+' ... '+(x[2]||''))};
+$('#wNo').onclick=()=>{wi++;wR()};
+$('#wYes').onclick=()=>{const x=cur();if(!x)return;known.add(x[0]);store.set('eng-known',[...known]);if(!$('#wHide').checked)wi++;wR()};
+$('#wHide').onchange=()=>{wi=0;wR()};
+$('#wReset').onclick=()=>{known.clear();store.set('eng-known',[]);wi=0;wR()};
+chips($('#wChips'),decks,i=>{dk=i;wi=Math.floor(Math.random()*D_W[decks[i]].length);wR()});
+wR();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('textarea').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
